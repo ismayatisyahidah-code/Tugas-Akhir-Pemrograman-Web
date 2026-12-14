@@ -3,23 +3,56 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\MataKuliah;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // 1. Akun Admin
+        User::create([
+            'name' => 'Admin SIAR',
+            'nim_nidn' => 'ADM001',
+            'email' => 'admin@siar.ac.id',
+            'password' => Hash::make('password123'),
+            'role' => 'admin',
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // 2. Akun Dosen
+        $dosen = User::create([
+            'name' => 'Dr. Budi Santoso, M.Kom.',
+            'nim_nidn' => '0412088501',
+            'email' => 'dosen@siar.ac.id',
+            'password' => Hash::make('password123'),
+            'role' => 'dosen',
+        ]);
+
+        // 3. Akun Mahasiswa
+        User::create([
+            'name' => 'Ismayati Syahidah',
+            'nim_nidn' => '230101001',
+            'email' => 'mahasiswa@siar.ac.id',
+            'password' => Hash::make('password123'),
+            'role' => 'mahasiswa',
+        ]);
+
+        // 4. Data Mata Kuliah Contoh
+        MataKuliah::create([
+            'kode_mk' => 'IF201',
+            'nama_mk' => 'Pemrograman Web Lanjut',
+            'prodi' => 'Teknik Informatika',
+            'semester' => 4,
+            'dosen_id' => $dosen->id,
+        ]);
+
+        MataKuliah::create([
+            'kode_mk' => 'IF202',
+            'nama_mk' => 'Basis Data',
+            'prodi' => 'Teknik Informatika',
+            'semester' => 3,
+            'dosen_id' => $dosen->id,
         ]);
     }
 }

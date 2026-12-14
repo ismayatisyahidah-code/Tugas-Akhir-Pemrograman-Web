@@ -8,14 +8,25 @@ export default {
         './storage/framework/views/*.php',
         './resources/views/**/*.blade.php',
     ],
-
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Poppins', ...defaultTheme.fontFamily.sans],
+                serif: ['Lora', ...defaultTheme.fontFamily.serif],
+            },
+            colors: {
+                siar: {
+                    navy: '#0F2740',
+                    dongker: '#1E3F63',
+                    baja: '#4F6F8F',
+                    abubiru: '#A9BBCB',
+                    latar: '#E4EBF1',
+                    krem: '#F2DFC9',
+                    putih: '#F7F3EC',
+                    tan: '#6B5848',
+                },
             },
         },
     },
-
     plugins: [forms],
 };
