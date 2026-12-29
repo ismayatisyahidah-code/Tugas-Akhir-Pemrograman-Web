@@ -8,16 +8,16 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('riwayat_unduhans', function (Blueprint $table) {
-            $table->id();
+        Schema::create('favorit', function (Blueprint $table) {
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignId('arsip_id')->constrained('arsips')->cascadeOnDelete();
-            $table->timestamps();
+            $table->foreignId('arsip_id')->constrained('arsip')->cascadeOnDelete();
+            $table->timestamp('created_at')->useCurrent();
+            $table->primary(['user_id', 'arsip_id']);
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('riwayat_unduhans');
+        Schema::dropIfExists('favorit');
     }
 };
