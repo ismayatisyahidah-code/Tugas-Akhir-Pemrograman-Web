@@ -6,7 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Bookmark extends Model
 {
-    protected $guarded = ['id'];
+    protected $fillable = [
+        'user_id',
+        'arsip_id',
+    ];
 
     public function user()
     {

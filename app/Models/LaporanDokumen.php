@@ -6,7 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class LaporanDokumen extends Model
 {
-    protected $guarded = ['id'];
+    protected $fillable = [
+        'user_id',
+        'arsip_id',
+        'alasan',
+        'keterangan',
+        'status',
+    ];
 
     public function user()
     {
