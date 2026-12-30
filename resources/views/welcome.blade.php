@@ -3,182 +3,104 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SIAR — Sistem Informasi Arsip Akademik</title>
-
-    <!-- Google Fonts: Lora (Serif) & Poppins (Sans-serif) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Styles & Scripts via Vite -->
+    <title>SIAR — Sistem Informasi Arsip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="font-sans antialiased bg-[#E4EBF1] text-[#0F2740]">
-
-    <!-- NAVBAR -->
-    <nav class="sticky top-0 z-50 bg-[#0F2740]/95 backdrop-blur border-b border-[#1E3F63]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- Brand Logo -->
-                <a href="#" class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-[#F2DFC9] flex items-center justify-center text-[#0F2740] font-serif font-bold text-lg shadow-sm">
-                        S
-                    </div>
-                    <div class="leading-tight">
-                        <span class="font-serif font-bold text-xl tracking-wide text-[#F7F3EC] block">SIAR</span>
-                        <span class="text-[10px] uppercase tracking-widest text-[#A9BBCB] block">Arsip Akademik</span>
-                    </div>
-                </a>
-
-                <!-- Menu Links (Desktop) -->
-                <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-[#E4EBF1]">
-                    <a href="#beranda" class="hover:text-[#F2DFC9] transition">Beranda</a>
-                    <a href="#fitur" class="hover:text-[#F2DFC9] transition">Keunggulan</a>
-                    <a href="#katalog" class="hover:text-[#F2DFC9] transition">Katalog Arsip</a>
-                </div>
-
-                <!-- Auth Buttons -->
-                <div class="flex items-center gap-3">
-                    <a href="#" class="text-sm font-medium text-[#F7F3EC] hover:text-[#F2DFC9] px-3 py-2 transition">
-                        Masuk
-                    </a>
-                    <a href="#" class="text-sm font-semibold bg-[#F2DFC9] text-[#0F2740] hover:bg-[#F7F3EC] px-4 py-2 rounded-lg shadow-sm transition">
-                        Daftar
-                    </a>
-                </div>
-            </div>
+    <nav class="sticky top-0 z-50 bg-[#0F2740] border-b border-[#1E3F63]">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="{{ url('/') }}" class="leading-tight">
+                <span class="block font-serif font-bold text-xl text-[#F7F3EC]">SIAR</span>
+                <span class="block text-xs text-[#A9BBCB]">Sistem Informasi Arsip</span>
+            </a>
+            <a href="{{ auth()->check() ? route('dashboard') : route('login') }}"
+               class="rounded-full border border-[#F2DFC9]/60 text-[#F2DFC9] text-sm font-medium px-5 py-2 transition hover:bg-[#F2DFC9]/10 hover:border-[#F2DFC9]">
+                {{ auth()->check() ? 'Dashboard' : 'Masuk' }}
+            </a>
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
-    <section id="beranda" class="bg-[#0F2740] text-[#F7F3EC] relative overflow-hidden">
-        <!-- Dekorasi halus background -->
-        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#1E3F63]/40 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#4F6F8F]/20 blur-3xl pointer-events-none"></div>
+    <header class="relative overflow-hidden bg-[#0F2740] text-[#F7F3EC]">
+        <img src="{{ asset('images/hero.webp') }}" alt="Mahasiswa belajar bersama dengan laptop"
+             class="absolute inset-0 w-full h-full object-cover object-center md:object-right">
+        <div class="absolute inset-0 bg-[#0F2740]/80 md:bg-transparent md:bg-gradient-to-r md:from-[#0F2740]/95 md:via-[#0F2740]/75 md:to-[#0F2740]/20"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 relative z-10">
-            <div class="max-w-3xl mx-auto text-center">
-                <span class="inline-block px-4 py-1.5 rounded-full bg-[#1E3F63] border border-[#4F6F8F]/50 text-[#F2DFC9] text-xs font-medium tracking-wider uppercase mb-6">
-                    Repositori Akademik Mahasiswa
-                </span>
-                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                    Pusat Arsip & Referensi <span class="text-[#F2DFC9]">Akademik</span> dalam Satu Tempat
+        <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-32 text-center md:text-left">
+            <div class="max-w-xl mx-auto md:mx-0">
+                <p class="text-xs uppercase tracking-widest text-[#F2DFC9] mb-4">Program Studi Informatika</p>
+                <h1 class="font-serif font-bold text-4xl md:text-5xl leading-tight">
+                    Semua arsip kuliah, <em class="text-[#F2DFC9]">mudah dicari.</em>
                 </h1>
-                <p class="text-[#A9BBCB] text-base sm:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
-                    Temukan modul praktikum, laporan tugas akhir, materi kuliah, dan bank soal terverifikasi untuk menunjang perjalanan studimu lebih terarah dan efisien.
-                </p>
-
-                <!-- Search Bar Dummy -->
-                <form action="#" class="max-w-2xl mx-auto flex flex-col sm:flex-row gap-3">
-                    <div class="relative flex-1">
-                        <input
-                            type="text"
-                            placeholder="Cari judul arsip, mata kuliah, atau tahun..."
-                            class="w-full pl-5 pr-4 py-3.5 rounded-xl bg-[#F7F3EC] text-[#0F2740] placeholder-[#6B5848] border border-transparent focus:border-[#F2DFC9] focus:ring-2 focus:ring-[#F2DFC9]/50 outline-none text-sm shadow-lg"
-                        >
-                    </div>
-                    <button
-                        type="submit"
-                        class="px-7 py-3.5 rounded-xl bg-[#F2DFC9] hover:bg-[#F7F3EC] text-[#0F2740] font-semibold text-sm shadow-lg transition cursor-pointer"
-                    >
-                        Cari Arsip
-                    </button>
-                </form>
-
-                <!-- Quick Stats -->
-                <div class="mt-14 pt-10 border-t border-[#1E3F63] grid grid-cols-3 gap-6 max-w-xl mx-auto">
-                    <div>
-                        <div class="font-serif text-2xl sm:text-3xl font-bold text-[#F2DFC9]">240+</div>
-                        <div class="text-xs sm:text-sm text-[#A9BBCB] mt-1">Dokumen Arsip</div>
-                    </div>
-                    <div>
-                        <div class="font-serif text-2xl sm:text-3xl font-bold text-[#F2DFC9]">35</div>
-                        <div class="text-xs sm:text-sm text-[#A9BBCB] mt-1">Mata Kuliah</div>
-                    </div>
-                    <div>
-                        <div class="font-serif text-2xl sm:text-3xl font-bold text-[#F2DFC9]">120+</div>
-                        <div class="text-xs sm:text-sm text-[#A9BBCB] mt-1">Kontributor</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- KEUNGGULAN / FITUR SECTION -->
-    <section id="fitur" class="py-16 md:py-24 bg-[#E4EBF1]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0F2740] mb-4">
-                    Mengapa Menggunakan SIAR?
-                </h2>
-                <p class="text-[#4F6F8F] text-sm sm:text-base">
-                    Dirancang khusus agar mahasiswa dapat menyimpan, mengelompokkan, dan menemukan kembali referensi kuliah tanpa tercecer di grup chat.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="bg-[#F7F3EC] p-8 rounded-2xl border border-[#A9BBCB]/50 shadow-sm hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-xl bg-[#0F2740] text-[#F2DFC9] flex items-center justify-center mb-6 font-serif text-xl font-bold">
-                        01
-                    </div>
-                    <h3 class="font-serif text-xl font-semibold text-[#0F2740] mb-3">
-                        Terstruktur per Mata Kuliah
-                    </h3>
-                    <p class="text-[#6B5848] text-sm leading-relaxed">
-                        Setiap dokumen dikelompokkan berdasarkan mata kuliah, kategori (modul, laporan, soal), dan tahun ajaran.
-                    </p>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="bg-[#F7F3EC] p-8 rounded-2xl border border-[#A9BBCB]/50 shadow-sm hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-xl bg-[#1E3F63] text-[#F2DFC9] flex items-center justify-center mb-6 font-serif text-xl font-bold">
-                        02
-                    </div>
-                    <h3 class="font-serif text-xl font-semibold text-[#0F2740] mb-3">
-                        Pencarian Cepat & Akurat
-                    </h3>
-                    <p class="text-[#6B5848] text-sm leading-relaxed">
-                        Temukan file yang kamu butuhkan dalam hitungan detik menggunakan kata kunci judul maupun filter kategori.
-                    </p>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="bg-[#F7F3EC] p-8 rounded-2xl border border-[#A9BBCB]/50 shadow-sm hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-xl bg-[#4F6F8F] text-[#F7F3EC] flex items-center justify-center mb-6 font-serif text-xl font-bold">
-                        03
-                    </div>
-                    <h3 class="font-serif text-xl font-semibold text-[#0F2740] mb-3">
-                        Akses Kolaboratif Aman
-                    </h3>
-                    <p class="text-[#6B5848] text-sm leading-relaxed">
-                        Mahasiswa dapat berkontribusi mengunggah arsip bermanfaat dengan sistem akun terkelola dan terverifikasi.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- KATALOG ARSIP TERBARU (DATA DUMMY) -->
-    <section id="katalog" class="py-16 md:py-24 bg-[#F7F3EC] border-t border-[#A9BBCB]/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
-                <div>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0F2740] mb-2">
-                        Arsip Terbaru
-                    </h2>
-                    <p class="text-[#6B5848] text-sm sm:text-base">
-                        Beberapa dokumen akademik yang baru saja diunggah oleh mahasiswa.
-                    </p>
-                </div>
-                <a href="#" class="text-sm font-semibold text-[#1E3F63] hover:text-[#0F2740] inline-flex items-center gap-1">
-                    Lihat Semua Arsip →
+                <p class="mt-5 text-[#E4EBF1]">Materi, modul praktikum, serta soal UTS dan UAS dalam satu tempat.</p>
+                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}"
+                   class="inline-block mt-8 rounded-full bg-[#F2DFC9] text-[#0F2740] font-semibold px-8 py-3 transition hover:bg-[#F7F3EC]">
+                    {{ auth()->check() ? 'Buka Dashboard' : 'Masuk ke SIAR' }}
                 </a>
+                @guest
+                    <p class="mt-3 text-xs text-[#A9BBCB]">Khusus email @mhs.itenas.ac.id / @itenas.ac.id</p>
+                @endguest
             </div>
+        </div>
+    </header>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Item Dummy 1 -->
-                <div class="bg-[#E4EBF1]/60 rounded-2xl p-6 border border-[#A9BBCB]/60 flex flex-col justify-between hover:border-[#1E3F63] transition">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full bg-[#F2DF
+    <main class="max-w-6xl mx-auto px-4 py-16">
+        <h2 class="font-serif font-bold text-3xl text-center mb-10">Yang bisa kamu lakukan</h2>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach ([
+                ['Cari dan filter', 'Temukan arsip berdasarkan kata kunci, mata kuliah, kategori, semester, dan tahun.', 'M21 21l-5-5M17 10a7 7 0 11-14 0 7 7 0 0114 0z', false],
+                ['Pratinjau dan unduh', 'Lihat pratinjau PDF sebelum mengunduh. Dokumen Word bisa langsung diunduh.', 'M12 4v11m0 0l-4-4m4 4l4-4M5 20h14', false],
+                ['Favorit dan riwayat', 'Simpan arsip pilihan dan lihat kembali riwayat unduhanmu.', 'M6 4h12v16l-6-4-6 4V4z', false],
+                ['Ajukan soal ujian', 'Kirim soal ujian lama. Admin memeriksanya sebelum dipublikasikan.', 'M12 16V5m0 0L8 9m4-4l4 4M5 20h14', false],
+                ['Rating dan laporan', 'Beri bintang dan komentar, atau laporkan dokumen yang bermasalah.', 'M12 4l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8L12 4z', false],
+                ['AI Peringkas Materi', 'Ringkasan otomatis untuk membantumu memahami materi.', 'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z', true],
+            ] as [$judul, $isi, $ikon, $segera])
+                <article class="rounded-2xl p-6 {{ $segera ? 'bg-white/50 border border-dashed border-[#A9BBCB]' : 'bg-white shadow-sm' }}">
+                    <div class="flex items-start justify-between mb-4">
+                        <svg class="w-8 h-8 {{ $segera ? 'text-[#4F6F8F]' : 'text-[#0F2740]' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="{{ $ikon }}" />
+                        </svg>
+                        @if ($segera)
+                            <span class="rounded-full bg-[#F2DFC9] text-[#6B5848] text-xs font-medium px-3 py-1">Segera Hadir</span>
+                        @endif
+                    </div>
+                    <h3 class="font-serif font-semibold text-xl mb-2">{{ $judul }}</h3>
+                    <p class="text-sm text-[#1E3F63]">{{ $isi }}</p>
+                </article>
+            @endforeach
+        </div>
+    </main>
+
+    <section class="bg-[#F7F3EC] py-16">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="font-serif font-bold text-3xl text-center">Contoh Koleksi Arsip</h2>
+            <p class="text-sm text-[#4F6F8F] text-center mt-2 mb-10">Login dengan akun Itenas untuk melihat pratinjau PDF atau mengunduh dokumen.</p>
+            <div class="grid gap-5 md:grid-cols-3">
+                @foreach ([
+                    ['Modul Praktikum', 'Modul Praktikum Basis Data 01', 'Basis Data • Semester Ganjil • 2026'],
+                    ['Soal UTS', 'Soal UTS Pemrograman Web', 'Pemrograman Web • Semester Genap • 2025'],
+                    ['Materi Perkuliahan', 'Materi Algoritma Dasar', 'Algoritma • Semester Ganjil • 2026'],
+                ] as [$kategori, $judul, $meta])
+                    <article class="flex flex-col bg-white border border-[#A9BBCB]/60 rounded-xl p-6 transition hover:-translate-y-1 hover:shadow-md">
+                        <span class="self-start rounded-full bg-[#F2DFC9] text-[#6B5848] text-xs font-medium px-3 py-1">{{ $kategori }}</span>
+                        <h3 class="font-serif font-semibold text-lg mt-4">{{ $judul }}</h3>
+                        <p class="text-xs text-[#4F6F8F] mt-2 mb-6">{{ $meta }}</p>
+                        <a href="{{ route('login') }}" class="mt-auto inline-flex items-center justify-center gap-2 rounded-full border border-[#0F2740]/30 text-sm font-medium py-2 transition hover:bg-[#0F2740] hover:text-[#F7F3EC]">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                                <rect x="5" y="11" width="14" height="10" rx="2" />
+                                <path d="M8 11V7a4 4 0 018 0v4" />
+                            </svg>
+                            Masuk untuk melihat
+                        </a>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#0F2740] text-[#A9BBCB] text-center text-xs px-4 py-8 space-y-2">
+        <p>SIAR — Sistem Informasi Arsip | Program Studi Informatika • Itenas</p>
+        <p>© {{ date('Y') }} Tim SIAR</p>
+    </footer>
+</body>
+</html>

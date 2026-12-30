@@ -1,30 +1,30 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
-
-        <title>{{ config('app.name', 'SIAR') }}</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans text-siar-navy antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-siar-navy">
-            <div>
-                <a href="/" class="flex flex-col items-center">
-                    <span class="font-serif text-3xl font-bold tracking-wide text-siar-putih">SIAR</span>
-                    <span class="text-xs tracking-widest uppercase text-siar-krem mt-1">Sistem Informasi Arsip</span>
-                </a>
-            </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-6 bg-siar-putih shadow-xl overflow-hidden sm:rounded-2xl border border-siar-abubiru/30">
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>SIAR — Masuk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="font-sans antialiased bg-siar-latar text-siar-navy">
+    <main class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-4xl grid md:grid-cols-2 rounded-3xl overflow-hidden shadow-xl bg-white">
+            <section class="bg-siar-navy text-siar-putih p-8 md:p-10 flex flex-col justify-between gap-8">
+                <a href="{{ url('/') }}" class="font-serif font-bold text-2xl">SIAR</a>
+                <div>
+                    <h1 class="font-serif text-3xl md:text-4xl font-bold leading-tight">
+                        Semua arsip kuliah, <em class="text-siar-krem">mudah dicari.</em>
+                    </h1>
+                    <p class="mt-4 text-sm text-siar-abubiru">Materi, modul, serta soal UTS dan UAS dalam satu tempat.</p>
+                </div>
+                <p class="text-xs text-siar-abubiru">Sistem Informasi Arsip</p>
+            </section>
+            <section class="p-8 md:p-10">
                 {{ $slot }}
-            </div>
+            </section>
         </div>
-    </body>
+    </main>
+</body>
 </html>
