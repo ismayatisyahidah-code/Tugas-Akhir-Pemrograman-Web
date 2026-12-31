@@ -1,6 +1,6 @@
 <x-siar-layout>
     <section class="rounded-2xl bg-[#0F2740] text-[#F7F3EC] p-6 md:p-10">
-        <h1 class="font-serif font-bold text-2xl md:text-3xl">Halo, <em class="text-[#F2DFC9]">{{ auth()->user()->name }}</em></h1>
+        <h1 class="font-serif font-bold text-2xl md:text-3xl">Halo, <em class="text-[#F2DFC9]">{{ (auth()->user()->nama ?? auth()->user()->name) }}</em></h1>
         <p class="mt-2 text-sm text-[#A9BBCB]">Mau belajar apa hari ini?</p>
         <form action="{{ route('katalog') }}" method="GET" class="mt-6 flex flex-col sm:flex-row gap-3">
             <div class="relative flex-1">

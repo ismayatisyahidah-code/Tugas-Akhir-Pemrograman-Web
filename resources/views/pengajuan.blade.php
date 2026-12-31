@@ -56,7 +56,12 @@
                     ['Soal UTS Struktur Data', 'Ditolak', 'bg-red-100 text-red-800'],
                 ] as [$judul, $status, $warna])
                     <article class="flex items-center justify-between gap-3 rounded-xl bg-white border border-[#A9BBCB]/60 p-4">
-                        <h3 class="text-sm font-medium">{{ $judul }}</h3>
+                        <div>
+                            <h3 class="text-sm font-medium">{{ $judul }}</h3>
+                            @if ($status === 'Ditolak')
+                                <p class="text-xs text-[#4F6F8F] mt-1">Catatan: file tidak terbaca (contoh).</p>
+                            @endif
+                        </div>
                         <span class="shrink-0 rounded-full px-3 py-1 text-xs font-medium {{ $warna }}">{{ $status }}</span>
                     </article>
                 @endforeach

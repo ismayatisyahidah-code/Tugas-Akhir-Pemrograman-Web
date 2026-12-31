@@ -26,6 +26,10 @@
             </div>
 
             <form x-show="lapor" style="display: none" @submit.prevent="terkirim = true; lapor = false" class="mt-4">
+                <label for="alasan" class="block text-sm font-medium mb-1">Alasan</label>
+                <select id="alasan" name="alasan" required class="w-full rounded-xl border-[#A9BBCB] text-sm mb-3">
+                    <option value="">Pilih alasan</option><option value="salah">Isi salah</option><option value="rusak">File rusak</option><option value="tidak_sesuai">Tidak sesuai deskripsi</option><option value="lainnya">Lainnya</option>
+                </select>
                 <label for="deskripsi" class="block text-sm font-medium mb-1">Deskripsi masalah</label>
                 <textarea id="deskripsi" name="deskripsi" rows="3" required class="w-full rounded-xl border-[#A9BBCB]"></textarea>
                 <button type="submit" class="mt-2 rounded-full bg-[#F2DFC9] text-sm font-semibold px-5 py-2">Kirim Laporan</button>
@@ -49,8 +53,9 @@
                     <button type="button" @click="bintang = {{ $i }}" aria-label="{{ $i }} bintang" :class="bintang >= {{ $i }} ? 'text-amber-500' : 'text-[#A9BBCB]'">★</button>
                 @endfor
             </div>
+            <input type="hidden" name="bintang" :value="bintang">
             <label for="komentar" class="sr-only">Komentar</label>
-            <textarea id="komentar" rows="3" placeholder="Tulis komentar..." class="mt-3 w-full rounded-xl border-[#A9BBCB]"></textarea>
+            <textarea id="komentar" name="komentar" rows="3" placeholder="Tulis komentar..." class="mt-3 w-full rounded-xl border-[#A9BBCB]"></textarea>
             <button type="button" class="mt-2 rounded-full bg-[#F2DFC9] text-sm font-semibold px-5 py-2">Kirim</button>
         </section>
     </div>

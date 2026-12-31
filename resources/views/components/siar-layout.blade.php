@@ -10,8 +10,10 @@
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased bg-[#E4EBF1] text-[#0F2740]">
     @php
-        $menu = ['Dashboard' => route('dashboard'), 'Katalog' => route('katalog'), 'Favorit' => route('favorit'), 'Riwayat' => route('riwayat'), 'Pengajuan' => route('pengajuan')];
-        $inisial = collect(explode(' ', auth()->user()->name))->filter()->take(2)->map(fn ($kata) => mb_strtoupper(mb_substr($kata, 0, 1)))->implode('');
+        $menu = auth()->user()->role === 'dosen'
+            ? ['Dashboard' => route('dashboard'), 'Mata Kuliah Saya' => route('dosen.matkul'), 'Kelola Materi' => route('dosen.materi')]
+            : ['Dashboard' => route('dashboard'), 'Katalog' => route('katalog'), 'Favorit' => route('favorit'), 'Riwayat' => route('riwayat'), 'Pengajuan' => route('pengajuan')];
+        $inisial = collect(explode(' ', (auth()->user()->nama ?? auth()->user()->name)))->filter()->take(2)->map(fn ($kata) => mb_strtoupper(mb_substr($kata, 0, 1)))->implode('');
     @endphp
     <nav class="sticky top-0 z-50 bg-[#0F2740] text-[#F7F3EC]">
         <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center gap-x-6">
@@ -29,7 +31,7 @@
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
                 </button>
                 <div x-show="buka" x-cloak class="absolute right-0 mt-2 w-52 rounded-xl bg-white text-[#0F2740] shadow-lg border border-[#A9BBCB]/60 p-2">
-                    <p class="px-3 py-2 text-xs text-[#4F6F8F] truncate">{{ auth()->user()->name }}</p>
+                    <p class="px-3 py-2 text-xs text-[#4F6F8F] truncate">{{ (auth()->user()->nama ?? auth()->user()->name) }}</p>
                     <a href="{{ route('profile.edit') }}" class="block rounded-lg px-3 py-2 text-sm hover:bg-[#E4EBF1]">Profil</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

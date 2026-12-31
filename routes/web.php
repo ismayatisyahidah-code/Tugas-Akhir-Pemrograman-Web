@@ -8,7 +8,7 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    return view(auth()->user()->role === 'dosen' ? 'dosen.dashboard' : 'dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -24,3 +24,5 @@ Route::view('/arsip/detail', 'detail')->middleware('auth')->name('detail');
 Route::view('/pengajuan', 'pengajuan')->middleware('auth')->name('pengajuan');
 Route::view('/favorit', 'favorit')->middleware('auth')->name('favorit');
 Route::view('/riwayat', 'riwayat')->middleware('auth')->name('riwayat');
+Route::view('/dosen/mata-kuliah', 'dosen.matkul')->middleware('auth')->name('dosen.matkul');
+Route::view('/dosen/materi', 'dosen.materi')->middleware('auth')->name('dosen.materi');
