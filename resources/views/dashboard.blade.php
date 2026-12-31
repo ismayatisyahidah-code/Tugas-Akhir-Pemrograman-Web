@@ -33,7 +33,7 @@
                             <h3 class="font-serif font-semibold text-lg mt-3">{{ $judul }}</h3>
                             <p class="text-sm text-[#4F6F8F] mt-1">{{ $meta }}</p>
                         </div>
-                        <a href="#" class="shrink-0 text-sm font-medium hover:underline">Lihat detail →</a>
+                        <a href="{{ route('detail', compact('judul', 'kategori', 'format', 'meta')) }}" class="shrink-0 text-sm font-medium hover:underline">Lihat detail →</a>
                     </article>
                 @endforeach
             </div>

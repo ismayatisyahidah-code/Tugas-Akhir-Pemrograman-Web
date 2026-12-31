@@ -47,7 +47,7 @@
                     </div>
                     <h2 class="font-serif font-semibold text-lg mt-3" x-text="a.judul"></h2>
                     <p class="text-sm text-[#4F6F8F] mt-1 mb-4" x-text="a.matkul + ' • Semester ' + a.semester + ' (' + jenisDari(a.semester) + ') • ' + a.tahun"></p>
-                    <a href="#" class="mt-auto text-sm font-medium hover:underline">Lihat detail →</a>
+                    <a :href="'{{ route('detail') }}?' + new URLSearchParams(a).toString()" class="mt-auto text-sm font-medium hover:underline">Lihat detail →</a>
                 </article>
             </template>
         </div>
