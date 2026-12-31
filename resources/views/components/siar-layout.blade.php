@@ -10,7 +10,7 @@
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased bg-[#E4EBF1] text-[#0F2740]">
     @php
-        $menu = ['Dashboard' => route('dashboard'), 'Katalog' => route('katalog'), 'Favorit' => '#', 'Riwayat' => '#', 'Pengajuan' => '#'];
+        $menu = ['Dashboard' => route('dashboard'), 'Katalog' => route('katalog'), 'Favorit' => route('favorit'), 'Riwayat' => route('riwayat'), 'Pengajuan' => route('pengajuan')];
         $inisial = collect(explode(' ', auth()->user()->name))->filter()->take(2)->map(fn ($kata) => mb_strtoupper(mb_substr($kata, 0, 1)))->implode('');
     @endphp
     <nav class="sticky top-0 z-50 bg-[#0F2740] text-[#F7F3EC]">
