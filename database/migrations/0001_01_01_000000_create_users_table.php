@@ -12,6 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('nama', 100);
             $table->string('email', 150)->unique();
+            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('role', ['mahasiswa', 'dosen', 'admin']);
             $table->enum('status_akun', ['aktif', 'nonaktif'])->default('aktif');

@@ -17,7 +17,7 @@ class Arsip extends Model
 
     public function mataKuliah()
     {
-        return $this->belongsTo(MataKuliah::class);
+        return $this->belongsTo(MataKuliah::class, 'mata_kuliah_id');
     }
 
     public function kategori()
@@ -27,11 +27,16 @@ class Arsip extends Model
 
     public function bookmarks()
     {
-        return $this->hasMany(Bookmark::class);
+        return $this->hasMany(Bookmark::class, 'arsip_id');
     }
 
     public function laporanDokumens()
     {
-        return $this->hasMany(LaporanDokumen::class);
+        return $this->hasMany(LaporanDokumen::class, 'arsip_id');
+    }
+
+    public function ratings()
+    {
+        return $this->hasMany(Rating::class, 'arsip_id');
     }
 }

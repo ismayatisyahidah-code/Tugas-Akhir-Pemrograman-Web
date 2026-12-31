@@ -20,7 +20,11 @@ return new class extends Migration
             $table->unique(['user_id', 'arsip_id'], 'uq_rating_user_arsip');
         });
 
-        DB::statement('ALTER TABLE rating ADD CONSTRAINT chk_rating_bintang CHECK (bintang BETWEEN 1 AND 5)');
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement(
+                'ALTER TABLE rating ADD CONSTRAINT chk_rating_bintang CHECK (bintang BETWEEN 1 AND 5)'
+            );
+        }
     }
 
     public function down(): void

@@ -12,12 +12,16 @@ class MataKuliah extends Model
 
     public function dosen()
     {
-        return $this->belongsToMany(User::class, 'penugasan_dosen', 'mata_kuliah_id', 'dosen_id')
-            ->withPivot('created_at');
+        return $this->belongsToMany(
+            User::class,
+            'penugasan_dosen',
+            'mata_kuliah_id',
+            'dosen_id'
+        )->withPivot('created_at');
     }
 
     public function arsips()
     {
-        return $this->hasMany(Arsip::class);
+        return $this->hasMany(Arsip::class, 'mata_kuliah_id');
     }
 }

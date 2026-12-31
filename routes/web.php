@@ -5,6 +5,8 @@ use App\Http\Controllers\ArsipController;
 use App\Http\Controllers\BookmarkController;
 use App\Http\Controllers\RiwayatUnduhanController;
 use App\Http\Controllers\LaporanDokumenController;
+use App\Http\Controllers\RatingController;
+use App\Http\Controllers\LogAktivitasController;
 use Illuminate\Support\Facades\Route;
 
 // HALAMAN UTAMA
@@ -35,12 +37,18 @@ Route::middleware('auth')->group(function () {
 
     // KHUSUS ADMIN
     Route::middleware('role:admin')->group(function () {
+
+        // PENGAJUAN ARSIP
         Route::get('/arsip/pending', [ArsipController::class, 'pending'])
             ->name('arsip.pending');
 
         Route::patch('/arsip/{id}/approve', [ArsipController::class, 'approve'])
             ->name('arsip.approve');
 
+        Route::patch('/arsip/{id}/reject', [ArsipController::class, 'reject'])
+            ->name('arsip.reject');
+
+        // KELOLA ARSIP
         Route::patch('/arsip/{id}/hide', [ArsipController::class, 'hide'])
             ->name('arsip.hide');
 
@@ -50,10 +58,19 @@ Route::middleware('auth')->group(function () {
         Route::delete('/arsip/{id}', [ArsipController::class, 'destroy'])
             ->name('arsip.destroy');
 
+        // LAPORAN DOKUMEN ADMIN
         Route::get('/laporan-dokumen/admin', [LaporanDokumenController::class, 'adminIndex'])
             ->name('laporan.admin.index');
+
+        // LOG AKTIVITAS ADMIN
+        Route::get('/log-aktivitas', [LogAktivitasController::class, 'index'])
+            ->name('log-aktivitas.index');
+
+        Route::get('/log-aktivitas/{id}', [LogAktivitasController::class, 'show'])
+            ->name('log-aktivitas.show');
     });
 
+    // DETAIL DAN FILE ARSIP
     Route::get('/arsip/{id}', [ArsipController::class, 'show'])
         ->name('arsip.show');
 
@@ -67,7 +84,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/arsip/{id}/download', [ArsipController::class, 'download'])
         ->name('arsip.download');
 
-    // BOOKMARK (tabel favorit)
+    // BOOKMARK
     Route::get('/bookmark', [BookmarkController::class, 'index'])
         ->name('bookmark.index');
 
@@ -97,7 +114,13 @@ Route::middleware('auth')->group(function () {
     Route::delete('/laporan-dokumen/{id}', [LaporanDokumenController::class, 'destroy'])
         ->name('laporan.destroy');
 
+    // RATING ARSIP
+    Route::get('/arsip/{arsipId}/rating', [RatingController::class, 'index'])
+        ->name('rating.index');
+
+    Route::post('/arsip/{arsipId}/rating', [RatingController::class, 'store'])
+        ->middleware('role:mahasiswa,dosen')
+        ->name('rating.store');
 });
 
-// AUTHENTICATION
 require __DIR__.'/auth.php';
