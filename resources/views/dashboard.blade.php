@@ -22,7 +22,7 @@
                 @foreach ([
                     ['Modul Praktikum', 'PDF', 'Modul Praktikum Basis Data 01', 'Basis Data • Semester Ganjil • 2026'],
                     ['Soal UTS', 'PDF', 'Soal UTS Pemrograman Web', 'Pemrograman Web • Semester Genap • 2025'],
-                    ['Materi', 'DOCX', 'Materi Algoritma & Struktur Data', 'Algoritma • Semester Ganjil • 2026'],
+                    ['Materi Perkuliahan', 'DOCX', 'Materi Algoritma & Struktur Data', 'Algoritma • Semester Ganjil • 2026'],
                 ] as [$kategori, $format, $judul, $meta])
                     <article class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-white border border-[#A9BBCB]/60 p-5 transition hover:shadow-md">
                         <div>
@@ -43,7 +43,7 @@
             <div class="rounded-xl bg-white border border-[#A9BBCB]/60 p-4">
                 <h2 class="font-serif font-bold text-xl mb-3">Kategori</h2>
                 @foreach ([
-                    ['Materi', 12, 'M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4V5zm16 0h-6a2 2 0 00-2 2v12a2 2 0 012-2h6V5z'],
+                    ['Materi Perkuliahan', 12, 'M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4V5zm16 0h-6a2 2 0 00-2 2v12a2 2 0 012-2h6V5z'],
                     ['Modul Praktikum', 8, 'M9 3h6M10 3v6l-5 10a1 1 0 001 2h12a1 1 0 001-2L14 9V3'],
                     ['Soal UTS', 6, 'M7 3h7l5 5v13H7V3zm3 10h6m-6 4h6'],
                     ['Soal UAS', 5, 'M9 4h6v3H9V4zM6 6h3m6 0h3v15H6V6zm3 8l2 2 4-4'],
@@ -60,7 +60,7 @@
             <div class="rounded-xl bg-[#F2DFC9] p-5">
                 <h3 class="font-serif font-semibold text-lg">Punya soal ujian lama?</h3>
                 <p class="text-sm text-[#6B5848] mt-1 mb-4">Bagikan ke teman-teman. Admin akan memeriksanya sebelum dipublikasikan.</p>
-                <a href="#" class="inline-block rounded-full bg-[#0F2740] text-[#F7F3EC] text-sm font-medium px-5 py-2 hover:bg-[#1E3F63]">Ajukan Soal Ujian</a>
+                <a href="{{ route('pengajuan') }}" class="inline-block rounded-full bg-[#0F2740] text-[#F7F3EC] text-sm font-medium px-5 py-2 hover:bg-[#1E3F63]">Ajukan Soal Ujian</a>
             </div>
         </aside>
     </div>

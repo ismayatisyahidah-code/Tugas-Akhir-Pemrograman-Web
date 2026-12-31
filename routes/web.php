@@ -21,3 +21,4 @@ require __DIR__.'/auth.php';
 
 Route::view('/katalog', 'katalog')->middleware('auth')->name('katalog');
 Route::view('/arsip/detail', 'detail')->middleware('auth')->name('detail');
+Route::view('/pengajuan', 'pengajuan')->middleware('auth')->name('pengajuan');
