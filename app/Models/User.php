@@ -32,7 +32,7 @@ class User extends Authenticatable
         ];
     }
 
-    // Menghubungkan name dengan kolom nama di database.
+    // Menghubungkan atribut name dengan kolom nama di database.
     public function getNameAttribute()
     {
         return $this->attributes['nama'] ?? null;
@@ -43,36 +43,43 @@ class User extends Authenticatable
         $this->attributes['nama'] = $value;
     }
 
+    // Relasi dengan arsip yang diunggah pengguna.
     public function arsips()
     {
         return $this->hasMany(Arsip::class, 'pengunggah_id');
     }
 
+    // Relasi dengan bookmark pengguna.
     public function bookmarks()
     {
         return $this->hasMany(Bookmark::class, 'user_id');
     }
 
+    // Relasi dengan rating pengguna.
     public function ratings()
     {
         return $this->hasMany(Rating::class, 'user_id');
     }
 
+    // Relasi dengan laporan dokumen pengguna.
     public function laporanDokumens()
     {
         return $this->hasMany(LaporanDokumen::class, 'user_id');
     }
 
+    // Relasi dengan riwayat unduhan pengguna.
     public function riwayatUnduhans()
     {
         return $this->hasMany(RiwayatUnduhan::class, 'user_id');
     }
 
+    // Relasi dengan log aktivitas pengguna.
     public function logAktivitas()
     {
         return $this->hasMany(LogAktivitas::class, 'user_id');
     }
 
+    // Relasi dengan pengajuan arsip mahasiswa.
     public function pengajuanArsips()
     {
         return $this->hasMany(PengajuanArsip::class, 'pengaju_id');

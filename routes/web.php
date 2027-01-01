@@ -7,6 +7,7 @@ use App\Http\Controllers\RiwayatUnduhanController;
 use App\Http\Controllers\LaporanDokumenController;
 use App\Http\Controllers\RatingController;
 use App\Http\Controllers\LogAktivitasController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 // HALAMAN UTAMA
@@ -37,6 +38,27 @@ Route::middleware('auth')->group(function () {
 
     // KHUSUS ADMIN
     Route::middleware('role:admin')->group(function () {
+
+        // KELOLA PENGGUNA
+        Route::prefix('admin/users')
+            ->name('admin.users.')
+            ->controller(UserController::class)
+            ->group(function () {
+
+                Route::get('/', 'index')->name('index');
+
+                Route::get('/create', 'create')->name('create');
+
+                Route::post('/', 'store')->name('store');
+
+                Route::get('/{user}/edit', 'edit')->name('edit');
+
+                Route::put('/{user}', 'update')->name('update');
+
+                Route::patch('/{user}/deactivate', 'destroy')->name('destroy');
+
+                Route::patch('/{user}/activate', 'activate')->name('activate');
+            });
 
         // PENGAJUAN ARSIP
         Route::get('/arsip/pending', [ArsipController::class, 'pending'])
