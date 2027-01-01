@@ -24,5 +24,5 @@ Route::view('/arsip/detail', 'detail')->middleware('auth')->name('detail');
 Route::view('/pengajuan', 'pengajuan')->middleware('auth')->name('pengajuan');
 Route::view('/favorit', 'favorit')->middleware('auth')->name('favorit');
 Route::view('/riwayat', 'riwayat')->middleware('auth')->name('riwayat');
-Route::view('/dosen/mata-kuliah', 'dosen.matkul')->middleware('auth')->name('dosen.matkul');
-Route::view('/dosen/materi', 'dosen.materi')->middleware('auth')->name('dosen.materi');
+Route::view('/dosen/mata-kuliah', 'dosen.mata-kuliah')->middleware('auth')->name('dosen.matkul');
+Route::view('/dosen/materi', 'dosen.kelola-materi')->middleware('auth')->name('dosen.materi');
