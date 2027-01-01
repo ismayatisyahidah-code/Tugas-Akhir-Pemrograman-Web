@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class LaporanDokumenController extends Controller
 {
-    // Menampilkan laporan milik mahasiswa yang sedang login
+    // Menampilkan laporan milik user yang sedang login
     public function index(Request $request)
     {
         $laporan = LaporanDokumen::with(['arsip', 'user'])
@@ -25,40 +25,31 @@ class LaporanDokumenController extends Controller
     // Mengirim laporan dokumen
     public function store(Request $request, $arsipId)
     {
-        $arsip = Arsip::where('status', 'published')
+        $arsip = Arsip::where('status_publikasi', 'dipublikasikan')
             ->findOrFail($arsipId);
 
         $validated = $request->validate([
-            'alasan' => [
-                'required',
-                'in:File Rusak,Tidak Sesuai Deskripsi,Tidak Relevan,Lainnya',
-            ],
-            'keterangan' => [
-                'nullable',
-                'string',
-                'max:1000',
-            ],
+            'alasan' => ['required', 'in:salah,rusak,tidak_sesuai,lainnya'],
+            'deskripsi' => ['nullable', 'string', 'max:1000'],
         ]);
 
         $laporan = LaporanDokumen::create([
             'user_id' => $request->user()->id,
             'arsip_id' => $arsip->id,
             'alasan' => $validated['alasan'],
-            'keterangan' => $validated['keterangan'] ?? null,
-            'status' => 'pending',
+            'deskripsi' => $validated['deskripsi'] ?? null,
         ]);
 
         return response()->json([
-            'message' => 'Laporan berhasil dikirim dan menunggu penanganan Admin.',
+            'message' => 'Laporan berhasil dikirim.',
             'data' => $laporan,
         ], 201);
     }
 
-    // Menghapus laporan milik sendiri yang masih pending
+    // Menghapus laporan milik sendiri
     public function destroy(Request $request, $id)
     {
         $laporan = LaporanDokumen::where('user_id', $request->user()->id)
-            ->where('status', 'pending')
             ->findOrFail($id);
 
         $laporan->delete();
@@ -77,21 +68,6 @@ class LaporanDokumenController extends Controller
 
         return response()->json([
             'message' => 'Daftar seluruh laporan berhasil ditampilkan.',
-            'data' => $laporan,
-        ]);
-    }
-
-    // Menyelesaikan laporan (Admin)
-    public function resolve($id)
-    {
-        $laporan = LaporanDokumen::findOrFail($id);
-
-        $laporan->update([
-            'status' => 'resolved',
-        ]);
-
-        return response()->json([
-            'message' => 'Laporan berhasil diselesaikan.',
             'data' => $laporan,
         ]);
     }

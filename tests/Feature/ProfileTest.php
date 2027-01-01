@@ -61,7 +61,7 @@ class ProfileTest extends TestCase
         $this->assertNotNull($user->refresh()->email_verified_at);
     }
 
-    public function test_user_can_delete_their_account(): void
+    public function test_user_can_deactivate_their_account(): void
     {
         $user = User::factory()->create();
 
@@ -75,11 +75,20 @@ class ProfileTest extends TestCase
             ->assertSessionHasNoErrors()
             ->assertRedirect('/');
 
+        // Memastikan pengguna sudah logout.
         $this->assertGuest();
-        $this->assertNull($user->fresh());
+
+        // Memastikan data pengguna tetap ada.
+        $this->assertNotNull($user->fresh());
+
+        // Memastikan status akun berubah menjadi nonaktif.
+        $this->assertSame(
+            'nonaktif',
+            $user->fresh()->status_akun
+        );
     }
 
-    public function test_correct_password_must_be_provided_to_delete_account(): void
+    public function test_correct_password_must_be_provided_to_deactivate_account(): void
     {
         $user = User::factory()->create();
 
@@ -94,6 +103,13 @@ class ProfileTest extends TestCase
             ->assertSessionHasErrorsIn('userDeletion', 'password')
             ->assertRedirect('/profile');
 
+        // Akun tetap ada karena password salah.
         $this->assertNotNull($user->fresh());
+
+        // Status akun harus tetap aktif.
+        $this->assertSame(
+            'aktif',
+            $user->fresh()->status_akun
+        );
     }
 }

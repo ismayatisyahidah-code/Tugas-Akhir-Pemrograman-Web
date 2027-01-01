@@ -6,12 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class LaporanDokumen extends Model
 {
+    protected $table = 'laporan_dokumen';
+
+    const UPDATED_AT = null;
+
     protected $fillable = [
         'user_id',
         'arsip_id',
         'alasan',
-        'keterangan',
-        'status',
+        'deskripsi',
     ];
 
     public function user()

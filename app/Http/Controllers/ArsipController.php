@@ -3,56 +3,51 @@
 namespace App\Http\Controllers;
 
 use App\Models\Arsip;
+use App\Models\KategoriArsip;
+use App\Models\PengajuanArsip;
 use App\Models\RiwayatUnduhan;
+use App\Models\LogAktivitas;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class ArsipController extends Controller
 {
-    // Menampilkan daftar arsip yang sudah diterbitkan
+    // Menampilkan daftar arsip yang dipublikasikan
     public function index(Request $request)
     {
         $validated = $request->validate([
             'search' => 'nullable|string|max:255',
-            'kategori' => 'nullable|in:Materi,Catatan,Modul,Soal UTS,Soal UAS',
-            'tahun_ajaran' => 'nullable|string|max:20',
-            'mata_kuliah_id' => 'nullable|integer|exists:mata_kuliahs,id',
+            'kategori_id' => 'nullable|integer|exists:kategori_arsip,id',
+            'tahun' => 'nullable|integer',
+            'semester' => 'nullable|in:ganjil,genap',
+            'mata_kuliah_id' => 'nullable|integer|exists:mata_kuliah,id',
         ]);
 
-        $query = Arsip::with(['user', 'mataKuliah'])
-            ->where('status', 'published');
+        $query = Arsip::with(['user', 'mataKuliah', 'kategori'])
+            ->where('status_publikasi', 'dipublikasikan');
 
         $query->when($validated['search'] ?? null, function ($q, $search) {
             $q->where('judul', 'like', '%' . $search . '%');
         });
 
-        $query->when($validated['kategori'] ?? null, function ($q, $kategori) {
-            $q->where('kategori', $kategori);
-        });
-
-        $query->when($validated['tahun_ajaran'] ?? null, function ($q, $tahun) {
-            $q->where('tahun_ajaran', $tahun);
-        });
-
-        $query->when($validated['mata_kuliah_id'] ?? null, function ($q, $id) {
-            $q->where('mata_kuliah_id', $id);
-        });
-
-        $arsips = $query->latest()
-            ->paginate(10)
-            ->withQueryString();
+        foreach (['kategori_id', 'tahun', 'semester', 'mata_kuliah_id'] as $kolom) {
+            $query->when($validated[$kolom] ?? null, function ($q, $nilai) use ($kolom) {
+                $q->where($kolom, $nilai);
+            });
+        }
 
         return response()->json([
             'message' => 'Daftar arsip berhasil ditampilkan.',
-            'data' => $arsips,
+            'data' => $query->latest()->paginate(10)->withQueryString(),
         ]);
     }
 
     // Menampilkan detail arsip
     public function show($id)
     {
-        $arsip = Arsip::with(['user', 'mataKuliah'])
-            ->where('status', 'published')
+        $arsip = Arsip::with(['user', 'mataKuliah', 'kategori'])
+            ->where('status_publikasi', 'dipublikasikan')
             ->findOrFail($id);
 
         return response()->json([
@@ -61,40 +56,80 @@ class ArsipController extends Controller
         ]);
     }
 
-    // Mengajukan arsip baru
+    // Dosen: langsung terbit. Mahasiswa: masuk pengajuan.
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'mata_kuliah_id' => 'required|exists:mata_kuliahs,id',
-            'judul' => 'required|string|max:255',
-            'kategori' => 'required|in:Materi,Catatan,Modul,Soal UTS,Soal UAS',
-            'tahun_ajaran' => 'required|string|max:20',
-            'tipe_sumber' => 'required|in:file_pdf,link_drive',
-            'file' => 'required_if:tipe_sumber,file_pdf|nullable|file|mimes:pdf|max:10240',
-            'link_url' => 'required_if:tipe_sumber,link_drive|nullable|url',
+            'mata_kuliah_id' => 'required|exists:mata_kuliah,id',
+            'kategori_id' => 'required|exists:kategori_arsip,id',
+            'judul' => 'required|string|max:200',
+            'deskripsi' => 'nullable|string',
+            'semester' => 'required|in:ganjil,genap',
+            'tahun' => 'required|integer|min:2000|max:2100',
+            'file' => 'required|file|mimes:pdf|max:10240',
         ]);
 
-        $filePath = null;
+        $user = $request->user();
 
-        if ($request->hasFile('file')) {
-            $filePath = $request->file('file')->store('arsip', 'local');
+        if ($user->role === 'dosen') {
+            $diampu = DB::table('penugasan_dosen')
+                ->where('dosen_id', $user->id)
+                ->where('mata_kuliah_id', $validated['mata_kuliah_id'])
+                ->exists();
+
+            abort_unless($diampu, 403, 'Anda tidak mengampu mata kuliah ini.');
+        } else {
+            $jenis = KategoriArsip::findOrFail($validated['kategori_id'])->jenis;
+
+            abort_unless($jenis === 'soal', 422, 'Mahasiswa hanya dapat mengajukan soal.');
         }
 
-        $arsip = Arsip::create([
-            'user_id' => $request->user()->id,
+        $file = $request->file('file');
+
+        $data = [
             'mata_kuliah_id' => $validated['mata_kuliah_id'],
+            'kategori_id' => $validated['kategori_id'],
             'judul' => $validated['judul'],
-            'kategori' => $validated['kategori'],
-            'tahun_ajaran' => $validated['tahun_ajaran'],
-            'tipe_sumber' => $validated['tipe_sumber'],
-            'file_path' => $filePath,
-            'link_url' => $validated['link_url'] ?? null,
-            'status' => 'pending',
-        ]);
+            'deskripsi' => $validated['deskripsi'] ?? null,
+            'semester' => $validated['semester'],
+            'tahun' => $validated['tahun'],
+            'nama_file' => $file->getClientOriginalName(),
+            'path_file' => $file->store('arsip', 'local'),
+            'tipe_file' => 'pdf',
+        ];
+
+        if ($user->role === 'dosen') {
+            $arsip = Arsip::create(
+                $data + ['pengunggah_id' => $user->id]
+            );
+
+            $this->catatAktivitas(
+                $user->id,
+                'unggah',
+                $arsip->id,
+                'Dosen mengunggah arsip: ' . $arsip->judul
+            );
+
+            return response()->json([
+                'message' => 'Arsip berhasil diterbitkan.',
+                'data' => $arsip,
+            ], 201);
+        }
+
+        $pengajuan = PengajuanArsip::create(
+            $data + ['pengaju_id' => $user->id]
+        );
+
+        $this->catatAktivitas(
+            $user->id,
+            'unggah',
+            null,
+            'Mahasiswa mengajukan arsip: ' . $pengajuan->judul
+        );
 
         return response()->json([
-            'message' => 'Arsip berhasil diajukan dan menunggu persetujuan Admin.',
-            'data' => $arsip,
+            'message' => 'Soal berhasil diajukan dan menunggu persetujuan Admin.',
+            'data' => $pengajuan,
         ], 201);
     }
 
@@ -104,12 +139,21 @@ class ArsipController extends Controller
         $arsip = Arsip::findOrFail($id);
 
         $validated = $request->validate([
-            'judul' => 'sometimes|required|string|max:255',
-            'kategori' => 'sometimes|required|in:Materi,Catatan,Modul,Soal UTS,Soal UAS',
-            'tahun_ajaran' => 'sometimes|required|string|max:20',
+            'judul' => 'sometimes|required|string|max:200',
+            'deskripsi' => 'sometimes|nullable|string',
+            'kategori_id' => 'sometimes|required|exists:kategori_arsip,id',
+            'semester' => 'sometimes|required|in:ganjil,genap',
+            'tahun' => 'sometimes|required|integer|min:2000|max:2100',
         ]);
 
         $arsip->update($validated);
+
+        $this->catatAktivitas(
+            $request->user()->id,
+            'ubah',
+            $arsip->id,
+            'Admin memperbarui arsip: ' . $arsip->judul
+        );
 
         return response()->json([
             'message' => 'Arsip berhasil diperbarui.',
@@ -118,13 +162,18 @@ class ArsipController extends Controller
     }
 
     // Menghapus arsip (Admin)
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
         $arsip = Arsip::findOrFail($id);
 
-        if ($arsip->file_path) {
-            Storage::disk('local')->delete($arsip->file_path);
-        }
+        $this->catatAktivitas(
+            $request->user()->id,
+            'hapus',
+            $arsip->id,
+            'Admin menghapus arsip: ' . $arsip->judul
+        );
+
+        Storage::disk('local')->delete($arsip->path_file);
 
         $arsip->delete();
 
@@ -133,29 +182,58 @@ class ArsipController extends Controller
         ]);
     }
 
-    // Menampilkan arsip yang menunggu persetujuan Admin
+    // Menampilkan pengajuan yang menunggu persetujuan
     public function pending()
     {
-        $arsips = Arsip::with(['user', 'mataKuliah'])
-            ->where('status', 'pending')
-            ->latest()
+        $pengajuan = PengajuanArsip::with(['pengaju', 'mataKuliah', 'kategori'])
+            ->where('status', 'menunggu')
+            ->latest('tanggal_pengajuan')
             ->get();
 
         return response()->json([
             'message' => 'Daftar arsip menunggu persetujuan.',
-            'data' => $arsips,
+            'data' => $pengajuan,
         ]);
     }
 
-    // Menyetujui arsip (Admin)
-    public function approve($id)
+    // Menyetujui pengajuan (Admin)
+    public function approve(Request $request, $id)
     {
-        $arsip = Arsip::where('status', 'pending')
-            ->findOrFail($id);
+        $arsip = DB::transaction(function () use ($request, $id) {
+            $pengajuan = PengajuanArsip::where('status', 'menunggu')
+                ->lockForUpdate()
+                ->findOrFail($id);
 
-        $arsip->update([
-            'status' => 'published',
-        ]);
+            $arsip = Arsip::create($pengajuan->only([
+                'judul',
+                'deskripsi',
+                'nama_file',
+                'path_file',
+                'tipe_file',
+                'kategori_id',
+                'mata_kuliah_id',
+                'semester',
+                'tahun',
+            ]) + [
+                'pengunggah_id' => $pengajuan->pengaju_id,
+            ]);
+
+            $pengajuan->update([
+                'status' => 'disetujui',
+                'arsip_id' => $arsip->id,
+                'verifikator_id' => $request->user()->id,
+                'tanggal_verifikasi' => now(),
+            ]);
+
+            $this->catatAktivitas(
+                $request->user()->id,
+                'verifikasi',
+                $arsip->id,
+                'Admin menyetujui pengajuan arsip: ' . $arsip->judul
+            );
+
+            return $arsip;
+        });
 
         return response()->json([
             'message' => 'Arsip berhasil disetujui dan diterbitkan.',
@@ -163,14 +241,53 @@ class ArsipController extends Controller
         ]);
     }
 
+    // Menolak pengajuan arsip (Admin)
+    public function reject(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'catatan_verifikasi' => 'required|string|max:1000',
+        ]);
+
+        DB::transaction(function () use ($request, $id, $validated) {
+            $pengajuan = PengajuanArsip::where('status', 'menunggu')
+                ->lockForUpdate()
+                ->findOrFail($id);
+
+            $pengajuan->update([
+                'status' => 'ditolak',
+                'catatan_verifikasi' => $validated['catatan_verifikasi'],
+                'verifikator_id' => $request->user()->id,
+                'tanggal_verifikasi' => now(),
+            ]);
+
+            $this->catatAktivitas(
+                $request->user()->id,
+                'verifikasi',
+                null,
+                'Admin menolak pengajuan arsip: ' . $pengajuan->judul
+            );
+        });
+
+        return response()->json([
+            'message' => 'Pengajuan arsip berhasil ditolak.',
+        ]);
+    }
+
     // Menyembunyikan arsip (Admin)
-    public function hide($id)
+    public function hide(Request $request, $id)
     {
         $arsip = Arsip::findOrFail($id);
 
         $arsip->update([
-            'status' => 'hidden',
+            'status_publikasi' => 'disembunyikan',
         ]);
+
+        $this->catatAktivitas(
+            $request->user()->id,
+            'ubah_status',
+            $arsip->id,
+            'Admin menyembunyikan arsip: ' . $arsip->judul
+        );
 
         return response()->json([
             'message' => 'Arsip berhasil disembunyikan.',
@@ -180,19 +297,10 @@ class ArsipController extends Controller
     // Preview PDF
     public function preview($id)
     {
-        $arsip = Arsip::where('status', 'published')
-            ->findOrFail($id);
-
-        if ($arsip->tipe_sumber !== 'file_pdf' || !$arsip->file_path) {
-            abort(404, 'File PDF tidak tersedia.');
-        }
-
-        if (!Storage::disk('local')->exists($arsip->file_path)) {
-            abort(404, 'File PDF tidak ditemukan.');
-        }
+        $arsip = $this->cariPdf($id);
 
         return Storage::disk('local')->response(
-            $arsip->file_path,
+            $arsip->path_file,
             null,
             ['Content-Type' => 'application/pdf'],
             'inline'
@@ -202,30 +310,46 @@ class ArsipController extends Controller
     // Download PDF sekaligus mencatat riwayat unduhan
     public function download(Request $request, $id)
     {
-        $arsip = Arsip::where('status', 'published')
-            ->findOrFail($id);
+        $arsip = $this->cariPdf($id);
 
-        if ($arsip->tipe_sumber !== 'file_pdf' || !$arsip->file_path) {
-            abort(404, 'File PDF tidak tersedia.');
-        }
-
-        if (!Storage::disk('local')->exists($arsip->file_path)) {
-            abort(404, 'File PDF tidak ditemukan.');
-        }
-
-        // Menambah jumlah download arsip
-        $arsip->increment('jumlah_download');
-
-        // Menyimpan riwayat unduhan pengguna
         RiwayatUnduhan::create([
             'user_id' => $request->user()->id,
             'arsip_id' => $arsip->id,
         ]);
 
-        // Mengunduh file PDF
         return Storage::disk('local')->download(
-            $arsip->file_path,
+            $arsip->path_file,
             'arsip-' . $arsip->id . '.pdf'
         );
+    }
+
+    // Mencatat aktivitas pengguna
+    private function catatAktivitas(
+        int $userId,
+        string $aksi,
+        ?int $arsipId,
+        string $keterangan
+    ): void {
+        LogAktivitas::create([
+            'user_id' => $userId,
+            'aksi' => $aksi,
+            'arsip_id' => $arsipId,
+            'keterangan' => $keterangan,
+        ]);
+    }
+
+    private function cariPdf($id): Arsip
+    {
+        $arsip = Arsip::where('status_publikasi', 'dipublikasikan')
+            ->findOrFail($id);
+
+        abort_unless(
+            $arsip->tipe_file === 'pdf' &&
+            Storage::disk('local')->exists($arsip->path_file),
+            404,
+            'File PDF tidak ditemukan.'
+        );
+
+        return $arsip;
     }
 }

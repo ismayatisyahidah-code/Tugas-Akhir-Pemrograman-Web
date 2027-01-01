@@ -5,6 +5,8 @@ use App\Http\Controllers\ArsipController;
 use App\Http\Controllers\BookmarkController;
 use App\Http\Controllers\RiwayatUnduhanController;
 use App\Http\Controllers\LaporanDokumenController;
+use App\Http\Controllers\RatingController;
+use App\Http\Controllers\LogAktivitasController;
 use Illuminate\Support\Facades\Route;
 
 // HALAMAN UTAMA
@@ -19,9 +21,7 @@ Route::get('/dashboard', function () {
 
 Route::middleware('auth')->group(function () {
 
-    // =========================
     // PROFILE
-    // =========================
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
 
@@ -31,22 +31,24 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
-
-    // =========================
     // ARSIP
-    // =========================
     Route::get('/arsip', [ArsipController::class, 'index'])
         ->name('arsip.index');
 
     // KHUSUS ADMIN
     Route::middleware('role:admin')->group(function () {
 
+        // PENGAJUAN ARSIP
         Route::get('/arsip/pending', [ArsipController::class, 'pending'])
             ->name('arsip.pending');
 
         Route::patch('/arsip/{id}/approve', [ArsipController::class, 'approve'])
             ->name('arsip.approve');
 
+        Route::patch('/arsip/{id}/reject', [ArsipController::class, 'reject'])
+            ->name('arsip.reject');
+
+        // KELOLA ARSIP
         Route::patch('/arsip/{id}/hide', [ArsipController::class, 'hide'])
             ->name('arsip.hide');
 
@@ -56,35 +58,33 @@ Route::middleware('auth')->group(function () {
         Route::delete('/arsip/{id}', [ArsipController::class, 'destroy'])
             ->name('arsip.destroy');
 
-        // Melihat semua laporan dokumen (Admin)
+        // LAPORAN DOKUMEN ADMIN
         Route::get('/laporan-dokumen/admin', [LaporanDokumenController::class, 'adminIndex'])
             ->name('laporan.admin.index');
 
-        // Menyelesaikan laporan (Admin)
-        Route::patch('/laporan-dokumen/{id}/resolve', [LaporanDokumenController::class, 'resolve'])
-            ->name('laporan.resolve');
+        // LOG AKTIVITAS ADMIN
+        Route::get('/log-aktivitas', [LogAktivitasController::class, 'index'])
+            ->name('log-aktivitas.index');
+
+        Route::get('/log-aktivitas/{id}', [LogAktivitasController::class, 'show'])
+            ->name('log-aktivitas.show');
     });
 
-    // Detail arsip
+    // DETAIL DAN FILE ARSIP
     Route::get('/arsip/{id}', [ArsipController::class, 'show'])
         ->name('arsip.show');
 
-    // Upload arsip
     Route::post('/arsip', [ArsipController::class, 'store'])
         ->middleware('role:mahasiswa,dosen')
         ->name('arsip.store');
 
-    // Preview dan download
     Route::get('/arsip/{id}/preview', [ArsipController::class, 'preview'])
         ->name('arsip.preview');
 
     Route::get('/arsip/{id}/download', [ArsipController::class, 'download'])
         ->name('arsip.download');
 
-
-    // =========================
     // BOOKMARK
-    // =========================
     Route::get('/bookmark', [BookmarkController::class, 'index'])
         ->name('bookmark.index');
 
@@ -94,10 +94,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/bookmark/{arsipId}', [BookmarkController::class, 'destroy'])
         ->name('bookmark.destroy');
 
-
-    // =========================
     // RIWAYAT UNDUHAN
-    // =========================
     Route::get('/riwayat-unduhan', [RiwayatUnduhanController::class, 'index'])
         ->name('riwayat.index');
 
@@ -107,24 +104,23 @@ Route::middleware('auth')->group(function () {
     Route::delete('/riwayat-unduhan', [RiwayatUnduhanController::class, 'destroyAll'])
         ->name('riwayat.destroyAll');
 
-
-    // =========================
     // LAPORAN DOKUMEN
-    // =========================
-
-    // Melihat laporan milik sendiri
     Route::get('/laporan-dokumen', [LaporanDokumenController::class, 'index'])
         ->name('laporan.index');
 
-    // Mengirim laporan terhadap arsip
     Route::post('/laporan-dokumen/{arsipId}', [LaporanDokumenController::class, 'store'])
         ->name('laporan.store');
 
-    // Menghapus laporan milik sendiri
     Route::delete('/laporan-dokumen/{id}', [LaporanDokumenController::class, 'destroy'])
         ->name('laporan.destroy');
 
+    // RATING ARSIP
+    Route::get('/arsip/{arsipId}/rating', [RatingController::class, 'index'])
+        ->name('rating.index');
+
+    Route::post('/arsip/{arsipId}/rating', [RatingController::class, 'store'])
+        ->middleware('role:mahasiswa,dosen')
+        ->name('rating.store');
 });
 
-// AUTHENTICATION
 require __DIR__.'/auth.php';

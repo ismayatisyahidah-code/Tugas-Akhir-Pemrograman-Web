@@ -25,7 +25,7 @@ class BookmarkController extends Controller
     // Menambahkan arsip ke bookmark
     public function store(Request $request, $arsipId)
     {
-        $arsip = Arsip::where('status', 'published')
+        $arsip = Arsip::where('status_publikasi', 'dipublikasikan')
             ->findOrFail($arsipId);
 
         $bookmark = Bookmark::firstOrCreate([
