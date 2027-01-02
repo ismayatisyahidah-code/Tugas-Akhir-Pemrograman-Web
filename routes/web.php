@@ -176,6 +176,10 @@ Route::middleware('auth')->group(function () {
 
         Route::post('/admin/pengajuan-arsip/{id}/reject', [ArsipController::class, 'reject'])
             ->name('admin.pengajuan-arsip.reject');
+
+        // LAPORAN DOKUMEN ADMIN
+        Route::get('/admin/laporan-dokumen', [LaporanDokumenController::class, 'adminIndex'])
+            ->name('admin.laporan-dokumen.index');
     });
 
     // BOOKMARK
