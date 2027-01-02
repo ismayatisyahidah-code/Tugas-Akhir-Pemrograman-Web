@@ -50,7 +50,7 @@ class ProfileController extends Controller
     }
 
     /**
-     * Menghapus akun pengguna.
+     * Menonaktifkan akun pengguna.
      */
     public function destroy(Request $request): RedirectResponse
     {
@@ -60,9 +60,10 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
-        auth()->logout();
+        $user->status_akun = 'nonaktif';
+        $user->save();
 
-        $user->delete();
+        auth()->logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

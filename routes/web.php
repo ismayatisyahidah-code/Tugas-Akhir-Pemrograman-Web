@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ArsipController;
 use App\Http\Controllers\BookmarkController;
@@ -7,14 +9,19 @@ use App\Http\Controllers\RiwayatUnduhanController;
 use App\Http\Controllers\LaporanDokumenController;
 use App\Http\Controllers\RatingController;
 use App\Http\Controllers\LogAktivitasController;
-use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\ProgramStudiController;
+use App\Http\Controllers\Admin\MataKuliahController;
+use App\Http\Controllers\Admin\KategoriArsipController;
+use App\Http\Controllers\Admin\PenugasanDosenController;
 
 // HALAMAN UTAMA
 Route::get('/', function () {
     return view('welcome');
 });
 
-// DASHBOARD
+// DASHBOARD SEMENTARA
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
@@ -31,96 +38,165 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
-    // ARSIP
+    // ARSIP PUBLIK
     Route::get('/arsip', [ArsipController::class, 'index'])
         ->name('arsip.index');
 
-    // KHUSUS ADMIN
-    Route::middleware('role:admin')->group(function () {
-
-        // PENGAJUAN ARSIP
-        Route::get('/arsip/pending', [ArsipController::class, 'pending'])
-            ->name('arsip.pending');
-
-        Route::patch('/arsip/{id}/approve', [ArsipController::class, 'approve'])
-            ->name('arsip.approve');
-
-        Route::patch('/arsip/{id}/reject', [ArsipController::class, 'reject'])
-            ->name('arsip.reject');
-
-        // KELOLA ARSIP
-        Route::patch('/arsip/{id}/hide', [ArsipController::class, 'hide'])
-            ->name('arsip.hide');
-
-        Route::put('/arsip/{id}', [ArsipController::class, 'update'])
-            ->name('arsip.update');
-
-        Route::delete('/arsip/{id}', [ArsipController::class, 'destroy'])
-            ->name('arsip.destroy');
-
-        // LAPORAN DOKUMEN ADMIN
-        Route::get('/laporan-dokumen/admin', [LaporanDokumenController::class, 'adminIndex'])
-            ->name('laporan.admin.index');
-
-        // LOG AKTIVITAS ADMIN
-        Route::get('/log-aktivitas', [LogAktivitasController::class, 'index'])
-            ->name('log-aktivitas.index');
-
-        Route::get('/log-aktivitas/{id}', [LogAktivitasController::class, 'show'])
-            ->name('log-aktivitas.show');
-    });
-
-    // DETAIL DAN FILE ARSIP
     Route::get('/arsip/{id}', [ArsipController::class, 'show'])
         ->name('arsip.show');
 
-    Route::post('/arsip', [ArsipController::class, 'store'])
-        ->middleware('role:mahasiswa,dosen')
-        ->name('arsip.store');
-
+    // PREVIEW DAN DOWNLOAD
     Route::get('/arsip/{id}/preview', [ArsipController::class, 'preview'])
         ->name('arsip.preview');
 
     Route::get('/arsip/{id}/download', [ArsipController::class, 'download'])
         ->name('arsip.download');
 
+    // PENGELOLAAN ARSIP DOSEN
+    Route::middleware('role:dosen')
+        ->prefix('dosen/arsip')
+        ->name('dosen.arsip.')
+        ->group(function () {
+
+            Route::get('/', [ArsipController::class, 'arsipSaya'])
+                ->name('index');
+
+            Route::post('/', [ArsipController::class, 'store'])
+                ->name('store');
+
+            Route::put('/{id}', [ArsipController::class, 'update'])
+                ->name('update');
+
+            Route::delete('/{id}', [ArsipController::class, 'destroy'])
+                ->name('destroy');
+        });
+
+    // PENGAJUAN ARSIP MAHASISWA
+    Route::middleware('role:mahasiswa')
+        ->prefix('mahasiswa/pengajuan-arsip')
+        ->name('mahasiswa.pengajuan-arsip.')
+        ->group(function () {
+
+            Route::post('/', [ArsipController::class, 'store'])
+                ->name('store');
+        });
+
+    // KHUSUS ADMIN
+    Route::middleware('role:admin')->group(function () {
+
+        // CRUD PENGGUNA
+        Route::prefix('admin/users')
+            ->name('admin.users.')
+            ->controller(UserController::class)
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::post('/', 'store')->name('store');
+                Route::get('/{user}/edit', 'edit')->name('edit');
+                Route::put('/{user}', 'update')->name('update');
+                Route::patch('/{user}/deactivate', 'destroy')->name('destroy');
+                Route::patch('/{user}/activate', 'activate')->name('activate');
+            });
+
+        // CRUD PROGRAM STUDI
+        Route::prefix('admin/program-studi')
+            ->name('admin.program-studi.')
+            ->controller(ProgramStudiController::class)
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::post('/', 'store')->name('store');
+                Route::get('/{programStudi}/edit', 'edit')->name('edit');
+                Route::put('/{programStudi}', 'update')->name('update');
+                Route::patch('/{programStudi}/deactivate', 'destroy')->name('destroy');
+                Route::patch('/{programStudi}/activate', 'activate')->name('activate');
+            });
+
+        // CRUD MATA KULIAH
+        Route::prefix('admin/mata-kuliah')
+            ->name('admin.mata-kuliah.')
+            ->controller(MataKuliahController::class)
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::post('/', 'store')->name('store');
+                Route::get('/{mataKuliah}/edit', 'edit')->name('edit');
+                Route::put('/{mataKuliah}', 'update')->name('update');
+                Route::patch('/{mataKuliah}/deactivate', 'destroy')->name('destroy');
+                Route::patch('/{mataKuliah}/activate', 'activate')->name('activate');
+            });
+
+        // CRUD KATEGORI ARSIP
+        Route::prefix('admin/kategori-arsip')
+            ->name('admin.kategori-arsip.')
+            ->controller(KategoriArsipController::class)
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::post('/', 'store')->name('store');
+                Route::get('/{kategoriArsip}/edit', 'edit')->name('edit');
+                Route::put('/{kategoriArsip}', 'update')->name('update');
+                Route::patch('/{kategoriArsip}/deactivate', 'destroy')->name('destroy');
+                Route::patch('/{kategoriArsip}/activate', 'activate')->name('activate');
+            });
+
+        // PENUGASAN DOSEN
+        Route::prefix('admin/penugasan-dosen')
+            ->name('admin.penugasan-dosen.')
+            ->controller(PenugasanDosenController::class)
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::post('/', 'store')->name('store');
+
+                Route::delete(
+                    '/{dosen}/{mataKuliah}',
+                    'destroy'
+                )->name('destroy');
+            });
+
+        // UPLOAD ARSIP ADMIN
+        Route::post('/admin/arsip', [ArsipController::class, 'store'])
+            ->name('admin.arsip.store');
+
+        Route::put('/admin/arsip/{id}', [ArsipController::class, 'update'])
+            ->name('admin.arsip.update');
+
+        Route::delete('/admin/arsip/{id}', [ArsipController::class, 'destroy'])
+            ->name('admin.arsip.destroy');
+
+        Route::patch('/admin/arsip/{id}/hide', [ArsipController::class, 'hide'])
+            ->name('admin.arsip.hide');
+
+        // VERIFIKASI PENGAJUAN ARSIP
+        Route::get('/admin/pengajuan-arsip', [ArsipController::class, 'pending'])
+            ->name('admin.pengajuan-arsip.index');
+
+        Route::post('/admin/pengajuan-arsip/{id}/approve', [ArsipController::class, 'approve'])
+            ->name('admin.pengajuan-arsip.approve');
+
+        Route::post('/admin/pengajuan-arsip/{id}/reject', [ArsipController::class, 'reject'])
+            ->name('admin.pengajuan-arsip.reject');
+    });
+
     // BOOKMARK
-    Route::get('/bookmark', [BookmarkController::class, 'index'])
-        ->name('bookmark.index');
-
-    Route::post('/bookmark/{arsipId}', [BookmarkController::class, 'store'])
-        ->name('bookmark.store');
-
-    Route::delete('/bookmark/{arsipId}', [BookmarkController::class, 'destroy'])
-        ->name('bookmark.destroy');
+    Route::resource('bookmark', BookmarkController::class)
+        ->only(['index', 'store', 'destroy']);
 
     // RIWAYAT UNDUHAN
     Route::get('/riwayat-unduhan', [RiwayatUnduhanController::class, 'index'])
-        ->name('riwayat.index');
-
-    Route::delete('/riwayat-unduhan/{id}', [RiwayatUnduhanController::class, 'destroy'])
-        ->name('riwayat.destroy');
-
-    Route::delete('/riwayat-unduhan', [RiwayatUnduhanController::class, 'destroyAll'])
-        ->name('riwayat.destroyAll');
+        ->name('riwayat-unduhan.index');
 
     // LAPORAN DOKUMEN
-    Route::get('/laporan-dokumen', [LaporanDokumenController::class, 'index'])
-        ->name('laporan.index');
+    Route::post('/laporan-dokumen', [LaporanDokumenController::class, 'store'])
+        ->name('laporan-dokumen.store');
 
-    Route::post('/laporan-dokumen/{arsipId}', [LaporanDokumenController::class, 'store'])
-        ->name('laporan.store');
-
-    Route::delete('/laporan-dokumen/{id}', [LaporanDokumenController::class, 'destroy'])
-        ->name('laporan.destroy');
-
-    // RATING ARSIP
-    Route::get('/arsip/{arsipId}/rating', [RatingController::class, 'index'])
-        ->name('rating.index');
-
-    Route::post('/arsip/{arsipId}/rating', [RatingController::class, 'store'])
-        ->middleware('role:mahasiswa,dosen')
+    // RATING
+    Route::post('/rating', [RatingController::class, 'store'])
         ->name('rating.store');
+
+    // LOG AKTIVITAS
+    Route::get('/log-aktivitas', [LogAktivitasController::class, 'index'])
+        ->name('log-aktivitas.index');
 });
 
 require __DIR__.'/auth.php';
