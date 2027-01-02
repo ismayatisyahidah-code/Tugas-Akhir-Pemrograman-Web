@@ -1,53 +1,63 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\PenggunaController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ArsipController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\LogAktivitasController;
 use App\Http\Controllers\Admin\DashboardController;
 
+// Halaman utama
 Route::get('/', function () {
     return view('welcome');
 });
 
+// Dashboard berdasarkan role pengguna
 Route::get('/dashboard', function () {
-
     $user = auth()->user();
 
-    // Jika Admin, arahkan ke Dashboard Admin
     if ($user->role === 'admin') {
         return redirect()->route('admin.dashboard');
     }
 
-    // Jika Dosen, tampilkan Dashboard Dosen
     if ($user->role === 'dosen') {
         return view('dosen.dashboard');
     }
 
-    // Jika Mahasiswa, tampilkan Dashboard Mahasiswa
     return view('dashboard');
 
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+// Route untuk pengguna yang sudah login
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Profile
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+
+    Route::patch('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+
+    Route::delete('/profile', [ProfileController::class, 'destroy'])
+        ->name('profile.destroy');
+
+    // Mahasiswa
+    Route::view('/katalog', 'katalog')->name('katalog');
+    Route::view('/arsip/detail', 'detail')->name('detail');
+    Route::view('/pengajuan', 'pengajuan')->name('pengajuan');
+    Route::view('/favorit', 'favorit')->name('favorit');
+    Route::view('/riwayat', 'riwayat')->name('riwayat');
+
+    // Dosen
+    Route::view('/dosen/mata-kuliah', 'dosen.mata-kuliah')
+        ->name('dosen.matkul');
+
+    Route::view('/dosen/materi', 'dosen.kelola-materi')
+        ->name('dosen.materi');
 });
 
-require __DIR__.'/auth.php';
-
-Route::view('/katalog', 'katalog')->middleware('auth')->name('katalog');
-Route::view('/arsip/detail', 'detail')->middleware('auth')->name('detail');
-Route::view('/pengajuan', 'pengajuan')->middleware('auth')->name('pengajuan');
-Route::view('/favorit', 'favorit')->middleware('auth')->name('favorit');
-Route::view('/riwayat', 'riwayat')->middleware('auth')->name('riwayat');
-Route::view('/dosen/mata-kuliah', 'dosen.mata-kuliah')->middleware('auth')->name('dosen.matkul');
-Route::view('/dosen/materi', 'dosen.kelola-materi')->middleware('auth')->name('dosen.materi');
-
-// Route Admin
+// Route khusus Admin
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
@@ -58,7 +68,7 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::get('/pengguna', [PenggunaController::class, 'index'])
             ->name('pengguna');
-        // Manajemen Arsip
+
         Route::get('/arsip', [ArsipController::class, 'index'])
             ->name('arsip');
 
@@ -68,11 +78,12 @@ Route::middleware(['auth', 'role:admin'])
         Route::delete('/arsip/{id}', [ArsipController::class, 'destroy'])
             ->name('arsip.destroy');
 
-        // Laporan Dokumen
         Route::get('/laporan', [LaporanController::class, 'index'])
             ->name('laporan');
 
-        // Log Aktivitas
         Route::get('/log-aktivitas', [LogAktivitasController::class, 'index'])
             ->name('log-aktivitas');
-});
+    });
+
+// Route autentikasi Laravel Breeze
+require __DIR__.'/auth.php';
