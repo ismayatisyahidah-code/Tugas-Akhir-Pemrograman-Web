@@ -24,26 +24,37 @@ class ProfileController extends Controller
      */
     public function update(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
+        $user = $request->user();
+
+        $rules = [
             'name' => ['required', 'string', 'max:100'],
-            'email' => [
+        ];
+
+        // Mahasiswa tidak diperbolehkan mengubah email.
+        if ($user->role !== 'mahasiswa') {
+            $rules['email'] = [
                 'required',
                 'string',
                 'lowercase',
                 'email',
                 'max:150',
-                'unique:users,email,' . $request->user()->id,
-            ],
-        ]);
-
-        $request->user()->nama = $validated['name'];
-        $request->user()->email = $validated['email'];
-
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+                'unique:users,email,' . $user->id,
+            ];
         }
 
-        $request->user()->save();
+        $validated = $request->validate($rules);
+
+        $user->nama = $validated['name'];
+
+        // Email hanya diperbarui oleh Admin dan Dosen.
+        if ($user->role !== 'mahasiswa') {
+            if ($user->email !== $validated['email']) {
+                $user->email = $validated['email'];
+                $user->email_verified_at = null;
+            }
+        }
+
+        $user->save();
 
         return Redirect::route('profile.edit')
             ->with('status', 'profile-updated');
@@ -54,11 +65,18 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        $user = $request->user();
+
+        // Mahasiswa tidak boleh menonaktifkan akun sendiri.
+        abort_if(
+            $user->role === 'mahasiswa',
+            403,
+            'Mahasiswa tidak diperbolehkan menonaktifkan akun sendiri.'
+        );
+
         $request->validateWithBag('userDeletion', [
             'password' => ['required', 'current_password'],
         ]);
-
-        $user = $request->user();
 
         $user->status_akun = 'nonaktif';
         $user->save();
