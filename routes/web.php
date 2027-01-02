@@ -148,13 +148,11 @@ Route::middleware('auth')->group(function () {
                 Route::get('/', 'index')->name('index');
                 Route::post('/', 'store')->name('store');
 
-                Route::delete(
-                    '/{dosen}/{mataKuliah}',
-                    'destroy'
-                )->name('destroy');
+                Route::delete('/{dosen}/{mataKuliah}', 'destroy')
+                    ->name('destroy');
             });
 
-        // UPLOAD ARSIP ADMIN
+        // UPLOAD DAN PENGELOLAAN ARSIP ADMIN
         Route::post('/admin/arsip', [ArsipController::class, 'store'])
             ->name('admin.arsip.store');
 
@@ -177,7 +175,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/admin/pengajuan-arsip/{id}/reject', [ArsipController::class, 'reject'])
             ->name('admin.pengajuan-arsip.reject');
 
-        // LAPORAN DOKUMEN ADMIN
+        // DAFTAR SELURUH LAPORAN DOKUMEN ADMIN
         Route::get('/admin/laporan-dokumen', [LaporanDokumenController::class, 'adminIndex'])
             ->name('admin.laporan-dokumen.index');
     });
@@ -190,9 +188,19 @@ Route::middleware('auth')->group(function () {
     Route::get('/riwayat-unduhan', [RiwayatUnduhanController::class, 'index'])
         ->name('riwayat-unduhan.index');
 
-    // LAPORAN DOKUMEN
-    Route::post('/laporan-dokumen', [LaporanDokumenController::class, 'store'])
+    // LAPORAN DOKUMEN PENGGUNA
+
+    // Melihat daftar laporan milik sendiri
+    Route::get('/laporan-dokumen', [LaporanDokumenController::class, 'index'])
+        ->name('laporan-dokumen.index');
+
+    // Mengirim laporan dokumen berdasarkan ID arsip
+    Route::post('/laporan-dokumen/{arsipId}', [LaporanDokumenController::class, 'store'])
         ->name('laporan-dokumen.store');
+
+    // Menghapus laporan milik sendiri
+    Route::delete('/laporan-dokumen/{id}', [LaporanDokumenController::class, 'destroy'])
+        ->name('laporan-dokumen.destroy');
 
     // RATING
     Route::post('/rating', [RatingController::class, 'store'])
