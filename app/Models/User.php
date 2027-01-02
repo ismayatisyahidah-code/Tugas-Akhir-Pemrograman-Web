@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class User extends Authenticatable
 {
@@ -32,7 +33,7 @@ class User extends Authenticatable
         ];
     }
 
-    // Menghubungkan atribut name dengan kolom nama di database.
+    // Menghubungkan atribut name dengan kolom nama.
     public function getNameAttribute()
     {
         return $this->attributes['nama'] ?? null;
@@ -83,5 +84,16 @@ class User extends Authenticatable
     public function pengajuanArsips()
     {
         return $this->hasMany(PengajuanArsip::class, 'pengaju_id');
+    }
+
+    // Relasi dosen dengan mata kuliah yang diampu.
+    public function mataKuliahs(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            MataKuliah::class,
+            'penugasan_dosen',
+            'dosen_id',
+            'mata_kuliah_id'
+        )->withPivot('created_at');
     }
 }

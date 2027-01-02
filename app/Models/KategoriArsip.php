@@ -3,15 +3,30 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class KategoriArsip extends Model
 {
     protected $table = 'kategori_arsip';
 
-    protected $guarded = ['id'];
+    protected $fillable = [
+        'nama',
+        'jenis',
+        'is_active',
+    ];
 
-    public function arsips()
+    protected function casts(): array
     {
-        return $this->hasMany(Arsip::class);
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
+
+    /**
+     * Relasi ke banyak arsip.
+     */
+    public function arsips(): HasMany
+    {
+        return $this->hasMany(Arsip::class, 'kategori_id');
     }
 }
