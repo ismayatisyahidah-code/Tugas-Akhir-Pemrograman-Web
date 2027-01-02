@@ -89,7 +89,7 @@
         </aside>
 
         <!-- Konten Utama -->
-        <div class="flex-1 min-w-0">
+        <div class="flex-1 min-w-0 flex flex-col">
 
             <!-- Header -->
             <header class="flex items-center justify-between border-b border-[#A9BBCB]/40 bg-white px-8 py-5">
@@ -104,9 +104,13 @@
             </header>
 
             <!-- Isi Halaman -->
-            <main class="p-8">
+            <main class="flex-1 p-8">
                 @yield('content')
             </main>
+
+            <footer class="bg-[#0F2740] text-[#A9BBCB] text-center text-xs px-4 py-6">
+                SIAR — Sistem Informasi Arsip | Program Studi Informatika • Itenas
+            </footer>
 
         </div>
 

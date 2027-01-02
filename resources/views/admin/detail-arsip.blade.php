@@ -20,7 +20,7 @@
 
     {{-- Tombol kembali --}}
     <a href="{{ url('/admin/arsip') }}"
-        class="text-sm font-medium text-[#4F6F8F] hover:underline">
+        class="inline-block rounded-full bg-[#F2DFC9] px-5 py-2 text-sm font-semibold text-[#0F2740] transition hover:bg-[#F7F3EC]">
         ← Kembali ke Manajemen Arsip
     </a>
 
@@ -150,7 +150,7 @@
         <div class="mt-5 flex flex-wrap gap-3">
 
             <button type="button"
-                    class="rounded-xl bg-[#1E3F63] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0F2740]">
+                    class="rounded-full bg-yellow-100 px-5 py-3 text-sm font-semibold text-yellow-800 hover:bg-yellow-200">
                 {{ $status === 'Ditampilkan' ? 'Sembunyikan Arsip' : 'Tampilkan Arsip' }}
             </button>
 

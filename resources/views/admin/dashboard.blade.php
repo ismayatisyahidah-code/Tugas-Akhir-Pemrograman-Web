@@ -88,7 +88,7 @@
             </div>
 
             <a href="{{ route('admin.log-aktivitas') }}"
-                class="text-sm font-semibold text-[#4F6F8F] hover:underline">
+                class="inline-block rounded-full bg-[#F2DFC9] px-5 py-2 text-sm font-semibold text-[#0F2740] transition hover:bg-[#F7F3EC]">
                 Lihat Semua Aktivitas
             </a>
         </div>

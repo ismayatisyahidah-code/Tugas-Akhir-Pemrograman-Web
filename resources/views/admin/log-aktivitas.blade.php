@@ -73,7 +73,7 @@
 
             <select
                 name="aksi"
-                class="rounded-lg border border-[#A9BBCB]/50 px-4 py-2 text-sm">
+                class="rounded-lg border border-[#A9BBCB]/50 px-4 py-2 pr-10 w-60 min-w-[240px] shrink-0 text-sm">
 
                 <option value="">Semua Jenis Aktivitas</option>
                 <option value="unggah" {{ request('aksi') == 'unggah' ? 'selected' : '' }}>
@@ -96,13 +96,13 @@
 
             <button
                 type="submit"
-                class="rounded-lg bg-[#0F2740] px-5 py-2 text-sm font-semibold text-white hover:bg-[#1B3A59]">
+                class="rounded-full bg-[#F2DFC9] px-6 py-3 text-sm font-semibold text-[#0F2740] transition hover:bg-[#F7F3EC]">
                 Cari
             </button>
 
             <a
                 href="{{ route('admin.log-aktivitas') }}"
-                class="rounded-lg border border-[#A9BBCB] px-5 py-2 text-sm text-center text-[#4F6F8F] hover:bg-[#E4EBF1]">
+                class="rounded-full border border-[#A9BBCB] px-6 py-3 text-sm text-center font-medium text-[#0F2740] hover:bg-[#F2DFC9]">
                 Reset
             </a>
 

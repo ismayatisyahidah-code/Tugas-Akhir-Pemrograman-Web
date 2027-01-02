@@ -66,7 +66,7 @@
         <!-- Filter kategori -->
         <select
             name="kategori"
-            class="rounded-xl border border-[#A9BBCB]/50 px-4 py-3 text-sm focus:border-[#4F6F8F] focus:ring-[#4F6F8F]">
+            class="rounded-xl border border-[#A9BBCB]/50 px-4 py-3 pr-10 w-60 min-w-[240px] shrink-0 text-sm focus:border-[#4F6F8F] focus:ring-[#4F6F8F]">
 
             <option value="">Semua Kategori</option>
 
@@ -76,7 +76,7 @@
                     {{ request('kategori') == $item->id ? 'selected' : '' }}>
                     {{ match ($item->nama) {
                         'Materi Perkuliahan' => 'Materi',
-                        'Modul Praktikum' => 'Modul',
+                        'Modul Praktikum' => 'Modul Praktikum',
                         'Soal UTS' => 'UTS',
                         'Soal UAS' => 'UAS',
                         default => $item->nama
@@ -89,7 +89,7 @@
         <!-- Filter status -->
         <select
             name="status"
-            class="rounded-xl border border-[#A9BBCB]/50 px-4 py-3 text-sm focus:border-[#4F6F8F] focus:ring-[#4F6F8F]">
+            class="rounded-xl border border-[#A9BBCB]/50 px-4 py-3 pr-10 w-60 min-w-[240px] shrink-0 text-sm focus:border-[#4F6F8F] focus:ring-[#4F6F8F]">
 
             <option value="">Semua Status</option>
 
@@ -107,13 +107,13 @@
 
         <button
             type="submit"
-            class="rounded-xl bg-[#1E3F63] px-5 py-3 text-sm font-medium text-white hover:bg-[#0F2740]">
+            class="rounded-full bg-[#F2DFC9] px-6 py-3 text-sm font-semibold text-[#0F2740] transition hover:bg-[#F7F3EC]">
             Cari
         </button>
 
         <a
             href="{{ route('admin.arsip') }}"
-            class="rounded-xl border border-[#A9BBCB]/50 px-5 py-3 text-center text-sm font-medium text-[#1E3F63] hover:bg-[#F2DFC9]/40">
+            class="rounded-full border border-[#A9BBCB]/50 px-6 py-3 text-center text-sm font-medium text-[#0F2740] transition hover:bg-[#F2DFC9]">
             Reset
         </a>
 
@@ -166,7 +166,7 @@
                             <td class="px-5 py-4">
                                 {{ match ($item->nama_kategori) {
                                     'Materi Perkuliahan' => 'Materi',
-                                    'Modul Praktikum' => 'Modul',
+                                    'Modul Praktikum' => 'Modul Praktikum',
                                     'Soal UTS' => 'UTS',
                                     'Soal UAS' => 'UAS',
                                     default => $item->nama_kategori

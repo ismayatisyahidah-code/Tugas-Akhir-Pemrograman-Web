@@ -92,7 +92,7 @@
 
             <select
                 name="alasan"
-                class="rounded-xl border border-[#A9BBCB]/50 px-4 py-3 text-sm focus:border-[#4F6F8F] focus:ring-[#4F6F8F]"
+                class="rounded-xl border border-[#A9BBCB]/50 px-4 py-3 pr-10 w-60 min-w-[240px] shrink-0 text-sm focus:border-[#4F6F8F] focus:ring-[#4F6F8F]"
             >
                 <option value="">Semua Jenis Masalah</option>
 
@@ -119,14 +119,14 @@
 
             <button
                 type="submit"
-                class="rounded-xl bg-[#1E3F63] px-5 py-3 text-sm font-medium text-white hover:bg-[#0F2740]"
+                class="rounded-full bg-[#F2DFC9] px-6 py-3 text-sm font-semibold text-[#0F2740] transition hover:bg-[#F7F3EC]"
             >
                 Cari
             </button>
 
             <a
                 href="{{ route('admin.laporan') }}"
-                class="rounded-xl border border-[#A9BBCB]/50 px-5 py-3 text-center text-sm font-medium text-[#1E3F63] hover:bg-[#F2DFC9]/40"
+                class="rounded-full border border-[#A9BBCB]/50 px-6 py-3 text-center text-sm font-medium text-[#0F2740] transition hover:bg-[#F2DFC9]"
             >
                 Reset
             </a>
@@ -203,7 +203,7 @@
 
                                 <a
                                     href="{{ route('admin.arsip', ['search' => $item->judul_arsip]) }}"
-                                    class="inline-block whitespace-nowrap rounded-lg bg-[#E4EBF1] px-3 py-2 text-xs font-semibold text-[#1E3F63] hover:bg-[#A9BBCB]/40"
+                                    class="inline-block whitespace-nowrap rounded-full bg-[#F2DFC9] px-4 py-2 text-xs font-semibold text-[#0F2740] hover:bg-[#F7F3EC]"
                                 >
                                     Lihat Arsip
                                 </a>

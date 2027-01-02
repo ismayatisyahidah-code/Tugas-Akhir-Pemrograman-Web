@@ -76,7 +76,7 @@
 
             <select
                 name="role"
-                class="rounded-xl border border-[#A9BBCB]/50 px-4 py-3 text-sm text-[#4F6F8F] focus:border-[#0F2740] focus:outline-none">
+                class="rounded-xl border border-[#A9BBCB]/50 px-4 py-3 pr-10 w-60 min-w-[240px] shrink-0 text-sm text-[#4F6F8F] focus:border-[#0F2740] focus:outline-none">
 
                 <option value="">Semua Role</option>
                 <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>
@@ -92,13 +92,13 @@
 
             <button
                 type="submit"
-                class="rounded-xl bg-[#0F2740] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1B3B59]">
+                class="rounded-full bg-[#F2DFC9] px-6 py-3 text-sm font-semibold text-[#0F2740] transition hover:bg-[#F7F3EC]">
                 Cari
             </button>
 
             <a
                 href="{{ route('admin.pengguna') }}"
-                class="rounded-xl border border-[#A9BBCB]/50 px-6 py-3 text-center text-sm font-medium text-[#4F6F8F] transition hover:bg-[#E4EBF1]">
+                class="rounded-full border border-[#A9BBCB]/50 px-6 py-3 text-center text-sm font-medium text-[#0F2740] transition hover:bg-[#F2DFC9]">
                 Reset
             </a>
 
