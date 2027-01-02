@@ -181,8 +181,14 @@ Route::middleware('auth')->group(function () {
     });
 
     // BOOKMARK
-    Route::resource('bookmark', BookmarkController::class)
-        ->only(['index', 'store', 'destroy']);
+    Route::get('/bookmark', [BookmarkController::class, 'index'])
+        ->name('bookmark.index');
+
+    Route::post('/bookmark/{arsipId}', [BookmarkController::class, 'store'])
+        ->name('bookmark.store');
+
+    Route::delete('/bookmark/{arsipId}', [BookmarkController::class, 'destroy'])
+        ->name('bookmark.destroy');
 
     // RIWAYAT UNDUHAN
     Route::get('/riwayat-unduhan', [RiwayatUnduhanController::class, 'index'])
@@ -203,9 +209,9 @@ Route::middleware('auth')->group(function () {
         ->name('laporan-dokumen.destroy');
 
     // RATING
-    Route::post('/rating', [RatingController::class, 'store'])
+    Route::post('/rating/{arsipId}', [RatingController::class, 'store'])
         ->name('rating.store');
-
+        
     // LOG AKTIVITAS
     Route::get('/log-aktivitas', [LogAktivitasController::class, 'index'])
         ->name('log-aktivitas.index');
