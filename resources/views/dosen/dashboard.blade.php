@@ -8,7 +8,7 @@
     <div class="mt-6 grid gap-4 sm:grid-cols-3">
         @foreach ([
             [2, 'Mata kuliah diampu', 'dosen.matkul', 'M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4V5zm16 0h-6a2 2 0 00-2 2v12a2 2 0 012-2h6V5z'],
-            [8, 'Materi terbit', 'dosen.materi', 'M5 13l4 4L19 7'],
+            [8, 'Materi ditampilkan', 'dosen.materi', 'M5 13l4 4L19 7'],
             [1, 'Materi disembunyikan', 'dosen.materi', 'M3 3l18 18M4 12s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z'],
         ] as [$angka, $label, $rute, $ikon])
             <a href="{{ route($rute) }}" class="relative rounded-xl bg-white border border-[#A9BBCB]/60 p-5 transition hover:-translate-y-0.5 hover:shadow-md">
@@ -27,8 +27,8 @@
             </div>
             <div class="space-y-3">
                 @foreach ([
-                    ['Modul Praktikum Basis Data 01', 'Basis Data', 'PDF', 'Terbit'],
-                    ['Materi Pengantar HTML', 'Pemrograman Web', 'DOCX', 'Terbit'],
+                    ['Modul Praktikum Basis Data 01', 'Basis Data', 'PDF', 'Ditampilkan'],
+                    ['Materi Pengantar HTML', 'Pemrograman Web', 'DOCX', 'Ditampilkan'],
                     ['Materi Normalisasi', 'Basis Data', 'PDF', 'Disembunyikan'],
                 ] as [$judul, $matkul, $format, $status])
                     <article class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white border border-[#A9BBCB]/60 p-4">
@@ -36,7 +36,7 @@
                             <h3 class="font-medium">{{ $judul }}</h3>
                             <p class="text-xs text-[#4F6F8F]">{{ $matkul }} • {{ $format }}</p>
                         </div>
-                        <span class="rounded-full px-3 py-1 text-xs font-medium {{ $status === 'Terbit' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800' }}">{{ $status }}</span>
+                        <span class="rounded-full px-3 py-1 text-xs font-medium {{ $status === 'Ditampilkan' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800' }}">{{ $status }}</span>
                     </article>
                 @endforeach
             </div>

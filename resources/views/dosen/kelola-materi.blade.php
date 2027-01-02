@@ -63,7 +63,7 @@
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
                             <h3 class="font-medium" x-text="m.judul"></h3>
-                            <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" :class="m.tampil ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'" x-text="m.tampil ? 'Terbit' : 'Disembunyikan'"></span>
+                            <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" :class="m.tampil ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'" x-text="m.tampil ? 'Ditampilkan' : 'Disembunyikan'"></span>
                         </div>
                         <p class="text-xs text-[#4F6F8F] mt-1" x-text="namaMatkul[m.mata_kuliah_id] + ' • ' + m.format + ' • ' + m.tahun"></p>
                     </div>
