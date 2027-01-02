@@ -29,38 +29,45 @@
             </div>
 
             <!-- Menu -->
+
             <nav class="flex-1 px-4 py-6 space-y-2">
 
                 <p class="px-3 mb-3 text-xs font-semibold uppercase tracking-wider text-[#A9BBCB]">
                     Menu Utama
                 </p>
 
-                <a href="#"
-                   class="block rounded-lg bg-[#1E3F63] px-4 py-3 text-sm font-medium text-[#F2DFC9]">
+                <a href="{{ route('admin.dashboard') }}"
+                class="block rounded-lg px-4 py-3 text-sm font-medium transition
+                {{ request()->routeIs('admin.dashboard') ? 'bg-[#1E3F63] text-[#F2DFC9]' : 'text-[#F7F3EC] hover:bg-[#1E3F63]' }}">
                     Dashboard
                 </a>
 
-                <a href="#"
-                   class="block rounded-lg px-4 py-3 text-sm hover:bg-[#1E3F63]">
+                <a href="{{ route('admin.pengguna') }}"
+                class="block rounded-lg px-4 py-3 text-sm font-medium transition
+                {{ request()->routeIs('admin.pengguna') ? 'bg-[#1E3F63] text-[#F2DFC9]' : 'text-[#F7F3EC] hover:bg-[#1E3F63]' }}">
                     Manajemen Pengguna
                 </a>
 
-                <a href="#"
-                   class="block rounded-lg px-4 py-3 text-sm hover:bg-[#1E3F63]">
+                <a href="{{ route('admin.arsip') }}"
+                class="block rounded-lg px-4 py-3 text-sm font-medium transition
+                {{ request()->routeIs('admin.arsip') ? 'bg-[#1E3F63] text-[#F2DFC9]' : 'text-[#F7F3EC] hover:bg-[#1E3F63]' }}">
                     Manajemen Arsip
                 </a>
 
-                <a href="#"
-                   class="block rounded-lg px-4 py-3 text-sm hover:bg-[#1E3F63]">
+                <a href="{{ route('admin.laporan') }}"
+                class="block rounded-lg px-4 py-3 text-sm font-medium transition
+                {{ request()->routeIs('admin.laporan') ? 'bg-[#1E3F63] text-[#F2DFC9]' : 'text-[#F7F3EC] hover:bg-[#1E3F63]' }}">
                     Laporan Dokumen
                 </a>
 
-                <a href="#"
-                   class="block rounded-lg px-4 py-3 text-sm hover:bg-[#1E3F63]">
+                <a href="{{ route('admin.log-aktivitas') }}"
+                class="block rounded-lg px-4 py-3 text-sm font-medium transition
+                {{ request()->routeIs('admin.log-aktivitas') ? 'bg-[#1E3F63] text-[#F2DFC9]' : 'text-[#F7F3EC] hover:bg-[#1E3F63]' }}">
                     Log Aktivitas
                 </a>
 
             </nav>
+
 
             <!-- Informasi Admin -->
             <div class="border-t border-white/10 p-4">
